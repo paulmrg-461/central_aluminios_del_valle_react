@@ -1,0 +1,166 @@
+import { useMemo, useState } from 'react';
+import { ArrowRight, Filter } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Badge, Button, Card, EmptyState, SearchField } from '../../../design-system';
+import { PRODUCTS } from '../domain/data';
+import { filterProducts, paginate, type ProductCategory } from '../domain/catalog';
+
+const PAGE_SIZE = 4;
+
+const CATEGORIES: ReadonlyArray<{ id: 'all' | ProductCategory; name: string }> = [
+  { id: 'all', name: 'Todos los Productos' },
+  { id: 'aluminum', name: 'Perfiles de Aluminio' },
+  { id: 'glass', name: 'Soluciones en Vidrio' },
+  { id: 'custom', name: 'Fabricación Personalizada' },
+];
+
+const CATEGORY_LABEL = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Producto';
+
+export const ProductsPage = () => {
+  const [category, setCategory] = useState<'all' | ProductCategory>('all');
+  const [text, setText] = useState('');
+  const [page, setPage] = useState(1);
+
+  const filtered = useMemo(() => filterProducts(PRODUCTS, { text, category }), [text, category]);
+  const visible = useMemo(() => paginate(filtered, page, PAGE_SIZE), [filtered, page]);
+  const hasFilters = text.trim() !== '' || category !== 'all';
+
+  return (
+    <div className="section-pad pt-32">
+      <div className="container-page">
+        <div className="mb-12 text-center">
+          <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-50 md:text-5xl">Nuestros Productos</h1>
+          <p className="mx-auto max-w-2xl text-xl text-gray-600 dark:text-gray-300">
+            Explora nuestra amplia gama de soluciones en aluminio y vidrio, diseñadas para satisfacer las
+            necesidades más exigentes.
+          </p>
+        </div>
+
+        <div className="mb-12">
+          <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
+            <SearchField
+              value={text}
+              onValueChange={(next) => {
+                setText(next);
+                setPage(1);
+              }}
+              placeholder="Buscar productos…"
+              label="Buscar productos"
+              className="w-full md:max-w-md"
+            />
+            <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+              <Filter className="h-5 w-5" aria-hidden />
+              <span className="font-medium">Filtrar por:</span>
+            </div>
+          </div>
+
+          <div role="group" aria-label="Filtrar por categoría" className="mt-4 flex flex-wrap gap-2">
+            {CATEGORIES.map(({ id, name }) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={category === id}
+                onClick={() => {
+                  setCategory(id);
+                  setPage(1);
+                }}
+                className={`rounded-full px-4 py-2.5 font-medium transition-colors ${
+                  category === id
+                    ? 'bg-brand-400 text-black shadow-sm'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300 dark:bg-surface-dark-elevated dark:text-gray-300 dark:hover:bg-gray-700'
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <p className="sr-only" aria-live="polite">
+          {filtered.length} productos encontrados
+        </p>
+
+        {filtered.length === 0 ? (
+          <EmptyState
+            title="No se encontraron productos"
+            description="No hay productos que coincidan con tu búsqueda o categoría seleccionada."
+            action={
+              hasFilters ? (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setText('');
+                    setCategory('all');
+                    setPage(1);
+                  }}
+                >
+                  Limpiar filtros
+                </Button>
+              ) : undefined
+            }
+          />
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {visible.map((product) => (
+                <Card
+                  key={product.id}
+                  padded={false}
+                  className="group overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1"
+                >
+                  <div className="relative overflow-hidden">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <div className="absolute right-4 top-4">
+                      <Badge tone="danger">{CATEGORY_LABEL(product.category)}</Badge>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <h2 className="mb-3 text-xl font-bold text-gray-900 dark:text-gray-50">{product.name}</h2>
+                    <p className="mb-4 text-gray-600 dark:text-gray-300">{product.description}</p>
+
+                    <div className="mb-4">
+                      <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Características:</h3>
+                      <ul className="space-y-1">
+                        {product.features.map((feature) => (
+                          <li key={feature} className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                            <span className="mr-3 h-2 w-2 rounded-full bg-brand-400" aria-hidden />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-lg font-bold text-accent-500 dark:text-accent-400">{product.price}</span>
+                      <Link
+                        to="/contact"
+                        className="flex items-center gap-2 rounded-lg bg-brand-400 px-4 py-2.5 font-semibold text-black shadow-sm transition-colors hover:bg-brand-500"
+                      >
+                        <span>Cotizar</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden />
+                      </Link>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+
+            {visible.length < filtered.length && (
+              <div className="mt-10 text-center">
+                <Button variant="outline" onClick={() => setPage((p) => p + 1)}>
+                  Cargar más ({filtered.length - visible.length} restantes)
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+};
