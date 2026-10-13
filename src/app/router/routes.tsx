@@ -20,6 +20,7 @@ const InventoryPage = lazy(() =>
 const ContactPage = lazy(() =>
   import('../../modules/contact').then((m) => ({ default: m.ContactPage })),
 );
+const Privacy = lazy(() => import('../../modules/site-shell/presentation/pages/Privacy'));
 
 const LoadingFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center">
@@ -36,10 +37,35 @@ const ScrollToTop = () => {
   return null;
 };
 
+const SITE_URL = 'https://centralaluminiosdelvalle.com';
+const INDEXABLE_PATHS = new Set([
+  '/',
+  '/products',
+  '/inventory',
+  '/about',
+  '/portfolio',
+  '/blog',
+  '/contact',
+  '/privacy',
+]);
+
 const PageViewTracker = () => {
   const location = useLocation();
   useEffect(() => {
     logger.info('page_view', { path: location.pathname });
+    const canonical =
+      document.querySelector<HTMLLinkElement>('link[rel="canonical"]') ??
+      (() => {
+        const link = document.createElement('link');
+        link.rel = 'canonical';
+        document.head.appendChild(link);
+        return link;
+      })();
+    if (INDEXABLE_PATHS.has(location.pathname)) {
+      canonical.href = location.pathname === '/' ? `${SITE_URL}/` : `${SITE_URL}${location.pathname}`;
+    } else {
+      canonical.remove();
+    }
   }, [location.pathname]);
   return null;
 };
@@ -56,6 +82,7 @@ export const AppRoutes = () => (
         <Route path="portfolio" element={<PortfolioPage />} />
         <Route path="blog" element={<BlogPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

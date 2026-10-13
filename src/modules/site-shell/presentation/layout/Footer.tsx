@@ -13,6 +13,8 @@ const Footer = () => {
               <img 
                 src={logo} 
                 alt="Central de Aluminios del Valle" 
+                width="2362"
+                height="1181"
                 className="h-14 w-auto"
               />
               <div>
@@ -28,7 +30,7 @@ const Footer = () => {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 font-poppins">Enlaces Rápidos</h4>
+            <h2 className="text-lg font-semibold mb-4 font-poppins">Enlaces Rápidos</h2>
             <ul className="space-y-1">
               {[
                 { to: '/', label: 'Inicio' },
@@ -51,7 +53,7 @@ const Footer = () => {
 
           {/* Services */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 font-poppins">Servicios</h4>
+            <h2 className="text-lg font-semibold mb-4 font-poppins">Servicios</h2>
             <ul className="space-y-2 text-gray-300">
               <li>Perfiles de Aluminio</li>
               <li>Soluciones en Vidrio</li>
@@ -63,7 +65,7 @@ const Footer = () => {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-semibold mb-4 font-poppins">Contacto</h4>
+            <h2 className="text-lg font-semibold mb-4 font-poppins">Contacto</h2>
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-brand-400 mt-0.5 shrink-0" />
@@ -88,7 +90,7 @@ const Footer = () => {
 
             {/* Social Media */}
             <div className="mt-6">
-              <h5 className="text-sm font-semibold mb-3">Síguenos</h5>
+              <h3 className="text-sm font-semibold mb-3">Síguenos</h3>
               <div className="flex gap-1">
                 {[
                   { label: 'Facebook', Icon: Facebook },
@@ -109,10 +111,16 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center">
+        <div className="border-t border-gray-800 mt-8 pt-8 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <p className="text-gray-300 text-sm">
             &copy; {new Date().getFullYear()} Central de Aluminios del Valle. Todos los derechos reservados.
           </p>
+          <Link
+            to="/privacy"
+            className="text-sm text-gray-300 underline-offset-4 transition-colors duration-300 hover:text-brand-400 hover:underline"
+          >
+            Aviso de Privacidad
+          </Link>
         </div>
       </div>
     </footer>
