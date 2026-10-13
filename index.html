@@ -2,6 +2,21 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Anti-flash de tema: aplica la preferencia antes del primer paint.
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var dark =
+            stored === 'dark' ||
+            ((!stored || stored === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch (e) {
+          /* storage no disponible */
+        }
+      })();
+    </script>
     
     <!-- Favicons -->
     <link rel="icon" type="image/x-icon" href="/src/assets/icons/favicon.ico" />
@@ -14,21 +29,55 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f59e0b" />
+    <meta name="theme-color" content="#0F172A" media="(prefers-color-scheme: dark)" />
     <title>Central de Aluminios del Valle - Soluciones en Aluminio y Vidrio</title>
-    <meta name="description" content="Especialistas en soluciones de aluminio y vidrio para construcción y arquitectura en el Valle del Cauca. Más de 20 años de experiencia.">
-    <meta name="keywords" content="aluminio, vidrio, construcción, arquitectura, Valle del Cauca, Cali, ventanas, fachadas">
+    <meta name="description" content="Importadores directos de vidrio y aluminio desde China. Soluciones en aluminio y vidrio para proyectos en Cali, Bogotá y el Valle del Cauca, con más de 20 años de experiencia.">
+    <meta name="keywords" content="aluminio, vidrio, importadores, China, construcción, arquitectura, Valle del Cauca, Cali, Bogotá, ventanas, fachadas, muro cortina">
     <meta name="author" content="Central de Aluminios del Valle">
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Central de Aluminios del Valle - Soluciones en Aluminio y Vidrio">
-    <meta property="og:description" content="Especialistas en soluciones de aluminio y vidrio para construcción y arquitectura en el Valle del Cauca.">
+    <meta property="og:description" content="Importadores directos de vidrio y aluminio desde China para proyectos en Cali, Bogotá y el Valle del Cauca.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://centralaluminiosdelvalle.com">
-    <meta property="og:image" content="/src/assets/icons/android-chrome-512x512.png">
-    
+    <meta property="og:image" content="https://centralaluminiosdelvalle.com/og.png">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Central de Aluminios del Valle - Soluciones en Aluminio y Vidrio">
+    <meta name="twitter:description" content="Importadores directos de vidrio y aluminio desde China para proyectos en Cali, Bogotá y el Valle del Cauca.">
+    <meta name="twitter:image" content="https://centralaluminiosdelvalle.com/og.png">
+
+    <!-- Datos estructurados: negocio local (dirección, teléfono y horario reales del footer) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "HomeAndConstructionBusiness",
+        "name": "Central de Aluminios del Valle",
+        "image": "https://centralaluminiosdelvalle.com/og.png",
+        "url": "https://centralaluminiosdelvalle.com",
+        "telephone": "+573013318155",
+        "email": "centraldealuminioscyg@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Cra. 5 # 32-33, Esmeralda",
+          "addressLocality": "Cali",
+          "addressRegion": "Valle del Cauca",
+          "addressCountry": "CO"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          "opens": "08:00",
+          "closes": "18:00"
+        }
+      }
+    </script>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.pexels.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
   <body>
