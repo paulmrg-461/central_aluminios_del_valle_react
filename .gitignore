@@ -3,7 +3,6 @@ logs
 *.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
@@ -23,8 +22,13 @@ dist-ssr
 *.sln
 *.sw?
 
-# Service Account Credentials
-centralaluminiosdelvalle-*.json
-*.json
+# Secrets — nunca al repositorio (los service accounts llevan nombre propio)
 .env
-centralaluminiosdelvalle-9afd99a5e0f3.json
+.env.*
+!.env.example
+centralaluminiosdelvalle-*.json
+*serviceAccount*.json
+docs/
+
+# Build artifacts de TypeScript
+*.tsbuildinfo
