@@ -7,7 +7,7 @@ const FeaturedProducts = () => {
       id: 1,
       title: 'Perfiles de Aluminio',
       description: 'Perfiles estructurales y decorativos de alta calidad para todo tipo de construcciones.',
-      image: 'https://images.pexels.com/photos/19825178/pexels-photo-19825178.jpeg?auto=compress&cs=tinysrgb&w=500',
+      image: '/images/19825178-w500.jpg',
       features: ['Resistencia superior', 'Múltiples acabados', 'Fácil instalación'],
       icon: Shield
     },
@@ -15,7 +15,7 @@ const FeaturedProducts = () => {
       id: 2,
       title: 'Soluciones en Vidrio',
       description: 'Vidrio templado, laminado y decorativo para espacios modernos y funcionales.',
-      image: 'https://images.pexels.com/photos/210158/pexels-photo-210158.jpeg?auto=compress&cs=tinysrgb&w=500',
+      image: '/images/210158-w500.jpg',
       features: ['Vidrio templado', 'Diseños personalizados', 'Instalación profesional'],
       icon: Award
     },
@@ -23,7 +23,7 @@ const FeaturedProducts = () => {
       id: 3,
       title: 'Fabricación Personalizada',
       description: 'Diseños únicos adaptados a tus necesidades específicas con la mejor calidad.',
-      image: 'https://images.pexels.com/photos/1117452/pexels-photo-1117452.jpeg?auto=compress&cs=tinysrgb&w=500',
+      image: '/images/1117452-w500.jpg',
       features: ['Diseño exclusivo', 'Medidas precisas', 'Acabados premium'],
       icon: Wrench
     }
@@ -54,6 +54,8 @@ const FeaturedProducts = () => {
                   <img
                     src={product.image}
                     alt={product.title}
+                    width="500"
+                    height="333"
                     loading="lazy"
                     className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
                   />

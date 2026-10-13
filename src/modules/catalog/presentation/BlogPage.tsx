@@ -42,6 +42,8 @@ export const BlogPage = () => {
                   <img
                     src={post.image}
                     alt={post.title}
+                    width="500"
+                    height="333"
                     loading="lazy"
                     className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />

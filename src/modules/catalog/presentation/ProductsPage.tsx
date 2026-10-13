@@ -113,6 +113,8 @@ export const ProductsPage = () => {
                     <img
                       src={product.image}
                       alt={product.name}
+                      width="500"
+                      height="333"
                       loading="lazy"
                       className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />

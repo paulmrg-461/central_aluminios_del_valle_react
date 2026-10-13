@@ -69,6 +69,8 @@ export const PortfolioPage = () => {
                   <img
                     src={project.image}
                     alt={project.title}
+                    width="600"
+                    height="400"
                     loading="lazy"
                     className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />

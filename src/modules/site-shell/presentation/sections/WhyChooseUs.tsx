@@ -98,8 +98,10 @@ const WhyChooseUs = () => {
             </div>
             <div className="relative overflow-hidden rounded-xl shadow-lg">
               <img
-                src="https://images.pexels.com/photos/2040476/pexels-photo-2040476.jpeg?auto=compress&cs=tinysrgb&w=600"
+                src="/images/2040476-w600.jpg"
                 alt="Fachada de vidrio tipo muro cortina"
+                width="600"
+                height="400"
                 loading="lazy"
                 className="w-full h-64 object-cover rounded-xl"
               />

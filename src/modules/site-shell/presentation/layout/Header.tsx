@@ -87,6 +87,8 @@ const Header = () => {
             <img
               src={resolved === 'dark' ? logoLight : logoDark}
               alt="Central de Aluminios del Valle"
+              width="2362"
+              height="1181"
               className="h-14 w-auto"
             />
           </Link>

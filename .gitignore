@@ -32,3 +32,9 @@ docs/
 
 # Build artifacts de TypeScript
 *.tsbuildinfo
+
+# El ignore global (core.excludesFile) excluye medios; los assets públicos
+# del sitio (favicones, og.png, imágenes propias) sí deben ir al repo.
+!public/og.png
+!public/icons/*.png
+!public/images/*.jpg

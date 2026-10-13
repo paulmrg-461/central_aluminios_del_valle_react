@@ -14,19 +14,19 @@ const Hero = () => {
 
   const slides = [
     {
-      image: 'https://images.pexels.com/photos/39074318/pexels-photo-39074318.jpeg?auto=compress&cs=tinysrgb&w=1920',
+      image: '/images/39074318-w1920.jpg',
       title: 'Soluciones Integrales en Aluminio',
       subtitle: 'Calidad y diseño para tus proyectos en Cali, Bogotá y el Valle del Cauca',
       cta: 'Ver Productos'
     },
     {
-      image: 'https://images.pexels.com/photos/7251996/pexels-photo-7251996.jpeg?auto=compress&cs=tinysrgb&w=1920',
+      image: '/images/7251996-w1920.jpg',
       title: 'Vidrio Templado y Laminado',
       subtitle: 'Elegancia y seguridad en cada proyecto arquitectónico',
       cta: 'Conocer Más'
     },
     {
-      image: 'https://images.pexels.com/photos/9211513/pexels-photo-9211513.jpeg?auto=compress&cs=tinysrgb&w=1920',
+      image: '/images/9211513-w1920.jpg',
       title: 'Importadores Directos desde China',
       subtitle: 'Vidrio y aluminio sin intermediarios: precio de fábrica para tu proyecto',
       cta: 'Cotizar Ahora'
@@ -62,10 +62,19 @@ const Hero = () => {
             }`}
             aria-hidden={index === currentSlide ? undefined : true}
           >
-            <div
-              className="h-full bg-cover bg-center bg-no-repeat"
-              style={{ backgroundImage: `url(${slide.image})` }}
-            >
+            <div className="h-full">
+              <img
+                src={slide.image}
+                alt=""
+                width="1920"
+                height="1280"
+                className="h-full w-full object-cover"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                ref={(element) => {
+                  if (element && index === 0) element.setAttribute('fetchpriority', 'high');
+                }}
+              />
               {/* Contraste AA: mínimo 55% de negro bajo el texto blanco */}
               <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/55 to-black/80"></div>
             </div>

@@ -12,7 +12,7 @@ const Testimonials = () => {
       role: 'Gerente de Proyectos',
       content: 'Excelente calidad en todos sus productos. Hemos trabajado con ellos en múltiples proyectos y siempre superan nuestras expectativas.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=150'
+      image: '/images/415829-w150.jpg'
     },
     {
       id: 2,
@@ -21,7 +21,7 @@ const Testimonials = () => {
       role: 'Arquitecto Principal',
       content: 'Su equipo técnico es excepcional. Nos ayudaron a materializar diseños complejos con soluciones innovadoras en aluminio y vidrio.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=150'
+      image: '/images/1222271-w150.jpg'
     },
     {
       id: 3,
@@ -30,7 +30,7 @@ const Testimonials = () => {
       role: 'Propietaria',
       content: 'Transformaron completamente nuestra fachada. El trabajo fue impecable y el servicio post-venta excepcional.',
       rating: 5,
-      image: 'https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=150'
+      image: '/images/1239291-w150.jpg'
     }
   ];
 
@@ -75,12 +75,14 @@ const Testimonials = () => {
                 <img
                   src={testimonials[currentTestimonial].image}
                   alt={testimonials[currentTestimonial].name}
+                  width="150"
+                  height="150"
                   className="w-16 h-16 rounded-full object-cover ring-2 ring-brand-400/60"
                 />
                 <div className="text-left">
-                  <h4 className="font-semibold text-white font-poppins">
+                  <h3 className="font-semibold text-white font-poppins">
                     {testimonials[currentTestimonial].name}
-                  </h4>
+                  </h3>
                   <p className="text-gray-300 text-sm">
                     {testimonials[currentTestimonial].role}
                   </p>

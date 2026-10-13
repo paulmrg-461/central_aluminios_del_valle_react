@@ -6,19 +6,19 @@ const About = () => {
     {
       name: 'José Manuel Rodríguez',
       role: 'Gerente General',
-      image: 'https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=300',
+      image: '/images/1222271-w300.jpg',
       description: 'Ingeniero Civil con más de 25 años de experiencia en la industria del aluminio.'
     },
     {
       name: 'María Elena Vásquez',
       role: 'Directora de Proyectos',
-      image: 'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=300',
+      image: '/images/415829-w300.jpg',
       description: 'Arquitecta especializada en fachadas y sistemas constructivos innovadores.'
     },
     {
       name: 'Carlos Alberto Mejía',
       role: 'Jefe de Producción',
-      image: 'https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=300',
+      image: '/images/1043471-w300.jpg',
       description: 'Técnico especializado en fabricación y control de calidad con 15 años de experiencia.'
     }
   ];
@@ -87,8 +87,10 @@ const About = () => {
           </div>
           <div className="relative overflow-hidden rounded-xl shadow-lg">
             <img
-              src="https://images.pexels.com/photos/11815842/pexels-photo-11815842.jpeg?auto=compress&cs=tinysrgb&w=600"
+              src="/images/11815842-w600.jpg"
               alt="Vista aérea de Cali, Valle del Cauca"
+              width="600"
+              height="400"
               loading="lazy"
               className="w-full h-96 object-cover rounded-xl"
             />
@@ -138,6 +140,8 @@ const About = () => {
                   <img
                     src={member.image}
                     alt={member.name}
+                    width="300"
+                    height="400"
                     loading="lazy"
                     className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
                   />

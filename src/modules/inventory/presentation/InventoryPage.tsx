@@ -160,7 +160,7 @@ export const InventoryPage = () => {
         <Card padded={false}>
           <div className="border-b border-gray-200 px-6 py-4 dark:border-gray-700">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50">
-              Productos <span className="text-gray-400">({filtered.length})</span>
+              Productos <span className="text-gray-500 dark:text-gray-400">({filtered.length})</span>
             </h2>
           </div>
 
