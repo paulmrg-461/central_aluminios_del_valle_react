@@ -260,3 +260,30 @@ Pendiente de contenido (no inventar): links sociales del footer son `href="#"` p
 | Secretos / `any` | 0 resultados |
 
 Cambio de contenido aprobado por el dueño (AC10 flexible bajo petición explícita). Proyecto 6 del portafolio movido de Palmira → Bogotá, D.C.
+
+## P14 — Commits atómicos + ronda de calidad (SEO, privacidad, formulario, Lighthouse)
+
+- [x] T14.1 Commits atómicos del árbol preexistente (7 commits, convencionales, secretos escaneados por staging):
+  `39c5e30` chore toolchain · `f716407` core · `de6db93` design-system · `5c7b9f7` notifications · `b0868ca` modules · `385f95f` app shell · `b21dc6b` docs
+- [x] T14.2 SEO técnico: `public/robots.txt` + `public/sitemap.xml` (8 rutas, lastmod 2026-10-13) + `<link rel="canonical">` + canonical dinámico por ruta en `PageViewTracker` (sin canonical en 404)
+- [x] T14.3 Aviso de privacidad `/privacy` (Ley 1581 de 2012, Decreto 1377 de 2013): derechos ARCO, finalidades, cookies, SIDC; enlaces en footer y bajo el formulario
+- [x] T14.4 Formulario real: estrategia `createWeb3FormsContactSubmission` (`VITE_WEB3FORMS_ACCESS_KEY` pública por diseño) con prioridad Web3Forms > proxy > demo + banner visible en modo demo; `.env.example` documentado
+- [x] T14.5 Datos inventados corregidos en contacto: `+57 (2) 123-4568`, `ventas@…` y horario de sábado → solo datos reales (AGENTS §1.5); mapa placeholder → iframe Google Maps keyless
+- [x] T14.6 Auditoría Lighthouse (8 rutas, headless Chrome): jerarquía de encabezados (Testimonials h4→h3, Footer h4/h5→h2/h3), contraste `gray-400`→`gray-500` en inventario, `width/height` en los 11 `<img>`, hero `background-image`→`<img>` con `fetchpriority`, fuentes Google asíncronas (media=print+noscript), preload del hero
+- [x] T14.7 Auto-hospedaje de las 25 imágenes Pexels → `public/images/` (2 MB, todas 200/image-jpeg): sin cookies de terceros ni hotlink; preconnect pexels eliminado
+- [x] T14.8 Fix de ignores: `*.tsbuildignore`→`*.tsbuildinfo`; el ignore global (`core.excludesFile` = `~/.templates/.claudeignore`) excluía `*.png/*.jpg` → negaciones en `.gitignore` para `public/og.png`, `public/icons/*.png`, `public/images/*.jpg` (los iconos de la ronda P12 no habían entrado al repo)
+- [x] T14.9 Fechas de blog 2023/2024 → 2025/2026 (título "Tendencias … 2026")
+
+### Registro P14 (2026-10-13)
+
+| Gate | Resultado |
+| --- | --- |
+| `npx tsc -b` | 0 errores |
+| `npm run lint` | 0 errores, 0 warnings |
+| `npm test -- --run` | 13 archivos, 78 pruebas en verde |
+| `npm run build` | OK (`dist/images` = 25 archivos) |
+| Secretos / `any` | 0 / 0 |
+| **Lighthouse (8 rutas)** | **a11y 100 y best-practices 100 en TODAS**; SEO 100 en todas; performance 91–99 (home 92, contact 99, inventory 92, products 98, about 97, portfolio 91, blog 98, privacy 99) |
+| smoke `:4176` | `/`, `/robots.txt`, `/sitemap.xml` → 200 |
+
+Commits de la ronda: `36a3e9b` seo · `0f6e5ca` contact · `607275b` privacy · `fcfb9c2` a11y-perf (+ docs).

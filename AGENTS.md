@@ -1,7 +1,7 @@
 # 🛡️ AGENTS.md — Memoria del Proyecto y Reglas del Sistema
 
-> **Estado de sesión** (última actualización: 2026-10-09). Leer obligatoriamente antes de modificar código o proponer cambios.
-> **Specs aprobados:** `SPEC.md` · `CAPABILITY-MAP.md` · Plan: `tasks/plan.md` · Tareas: `tasks/todo.md` (29/29 + P11–P12 + registros).
+> **Estado de sesión** (última actualización: 2026-10-13). Leer obligatoriamente antes de modificar código o proponer cambios.
+> **Specs aprobados:** `SPEC.md` · `CAPABILITY-MAP.md` · Plan: `tasks/plan.md` · Tareas: `tasks/todo.md` (29/29 + P11–P14 + registros).
 
 ---
 
@@ -22,7 +22,7 @@ Refactor enterprise integral del sitio web de aluminios (React 18 + Vite + TS es
 - **Diferenciador clave:** **Importadores directos de vidrios y aluminios desde China** (sin intermediarios) — destacarlo en Hero, beneficios ("por qué elegirnos"), About y donde aporte conversión.
 - **Locale:** español de Colombia, `es-CO` en números/fechas, moneda COP.
 - **Datos de contacto reales:** Cra. 5 # 32-33, Esmeralda, Cali, Valle del Cauca · +57 301 3318155 · Lun-Vie 8:00-18:00.
-- Imágenes actuales = Pexels con IDs genéricos; sustituir por fotos relevantes (Bogotá/Cali/fachadas de vidrio) verificando HTTP 200 antes de commitear. Si el dueño provee fotos propias de proyectos, preferirlas sobre stock.
+- **Imágenes:** fotos colombianas (Bogotá/Cali) verificadas HTTP 200 y **auto-hospedadas en `public/images/`** (sin hotlink a Pexels; ignor global `*.jpg/*.png` anulado con negaciones en `.gitignore`). Si el dueño provee fotos propias de proyectos, preferirlas sobre stock. Toda imagen nueva debe seguir el criterio Colombia + verificación 200.
 
 ---
 
@@ -36,8 +36,9 @@ Refactor enterprise integral del sitio web de aluminios (React 18 + Vite + TS es
 | **Compilación (Build)** | `npm run build` | OK (`tsc -b && vite build`, chunks lazy por ruta) |
 | **Seguridad de Auditoría** | `npm audit` | 0 vulnerabilidades (prod y dev) |
 | **Smoke Preview** | Servidor local en `:4174` | `/`, `/inventory`, `/about`, `404` $\rightarrow$ 200 OK; CSS dark OK |
+| **Lighthouse** (8 rutas) | `npx lighthouse <url> --only-categories=performance,accessibility,seo,best-practices` | **a11y 100 · best-practices 100 · SEO 100 en todas**; performance 91–99 |
 
-> ⚠️ **Estado del Control de Versiones:** Hay ~50 archivos modificados/nuevos pertenecientes al refactor completo sin staging. **Sin commit.** Esperar instrucción explícita del usuario antes de ejecutar `git commit`.
+> ✅ **Estado del Control de Versiones (2026-10-13):** árbol **limpio**; refactor + rondas P11–P14 commiteados en commits convencionales atómicos (`chore/feat/fix/docs`, ver `tasks/todo.md` P14). **Política:** no hacer `git commit` sin orden explícita del usuario.
 
 ---
 
@@ -48,7 +49,9 @@ npm run dev          # Iniciar servidor de desarrollo (Vite)
 npm run build        # Ejecutar verificación de tipos + compilación de producción
 npm run lint         # Ejecutar auditoría estática con ESLint
 npm test -- --run    # Ejecutar suite de pruebas unitarias con Vitest
+npm run data:inventory  # Regenerar snapshot del XLSX (python3 + openpyxl)
 ./node_modules/.bin/vite preview --port 4174 --strictPort  # Servir build de dist/ (usar localhost en curl)
+npx lighthouse http://localhost:4174/ --only-categories=performance,accessibility,seo,best-practices  # Auditoría (no usar `rtk npx` aquí)
 
 ```
 
@@ -73,6 +76,7 @@ src/
 ### Reglas de Dominio y Datos:
 
 * **Chatbot:** `ChatBackendPort` $\rightarrow$ Modo `demo` si no existe `VITE_CHAT_API_URL`; modo `proxy` si está presente (sin exponer claves de proveedores).
+* **Contacto:** `ContactSubmissionPort` $\rightarrow$ prioridad Web3Forms (`VITE_WEB3FORMS_ACCESS_KEY`, access key pública por diseño) > proxy (`VITE_CHAT_API_URL`) > `demo`. En modo demo se muestra banner visible (no fingir envíos). `/privacy` (Aviso de Privacidad Ley 1581) enlazado en footer y formulario.
 * **Inventario:** Google Sheets Integration si hay key disponible; si no, fallback local con **datos reales** (`source: 'mock'` = "sin conexión en vivo", no demo): snapshot de `docs/INVENTARIO.xlsx` (hoja `INVENTARIO`, col C = INV ACTUAL) generado por `scripts/extract_inventory.py` → `src/modules/inventory/infrastructure/inventoryData.ts`. **Regenerar:** `npm run data:inventory` (requiere `python3` + `openpyxl`). `docs/` está en `.gitignore` (datos sensibles: clientes/ventas); el snapshot generado en `src/` sí se commitea (sólo nombres + stock). Banner de origen visible en UI.
 * **Manejo de Errores:** Todos los errores viajan como `Result<T, AppError>`. Queda estrictamente prohibido usar `throw` entre capas.
 
@@ -132,8 +136,9 @@ grep -rE ": any|as any|@ts-ignore" src/
 
 ## 7. PENDIENTES Y PASOS SIGUIENTES
 
-* **Commit de la refactorización:** Realizar la confirmación en Git (esperar orden explícita del usuario).
-* **Despliegue a Producción:** Configuración de Firebase Hosting (`firebase.json`).
+* **Activaciones que requieren datos del dueño:** `VITE_WEB3FORMS_ACCESS_KEY` (formulario real), API key + SpreadsheetId de Google Sheets (inventario en vivo), `VITE_CHAT_API_URL` (proxy de chat/contacto), measurement ID de Firebase Analytics, URLs reales de redes sociales del footer (hoy `href="#"`).
+* **Despliegue a Producción:** Configuración de Firebase Hosting (`firebase.json` — `.firebaserc` ya existe); incluir rewrite SPA (fallback a `index.html`) para rutas como `/products`.
 * **QA Visual:** Verificación visual del Dark Mode en la totalidad de vistas y viewports móviles.
+* **Contenido placeholder:** posts del blog y proyectos del portafolio son de muestra — sustituir cuando el dueño entregue casos reales.
 * **Offline Capabilities:** Configuración de Service Worker / PWA si se requiere soporte fuera de línea completo.
 
