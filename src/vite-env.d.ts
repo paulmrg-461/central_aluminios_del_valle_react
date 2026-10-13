@@ -3,6 +3,8 @@
 interface ImportMetaEnv {
   /** URL pública del backend propio (proxy). Nunca claves de proveedor. */
   readonly VITE_CHAT_API_URL?: string;
+  /** Access key pública de Web3Forms (uso cliente por diseño; restringible por dominio en su panel). */
+  readonly VITE_WEB3FORMS_ACCESS_KEY?: string;
   /** API key pública de Google Sheets restringida por referrer y de sólo lectura. */
   readonly VITE_GOOGLE_SHEETS_API_KEY?: string;
   readonly VITE_GOOGLE_SHEETS_ID?: string;

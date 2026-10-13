@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { Button, Card, Input, Select, Textarea } from '../../../design-system';
 import { useToast } from '../../../notifications';
+import { appConfig } from '../../../core/config/env';
 import { userMessageFor } from '../../../core/result/errors';
 import {
   CONTACT_SUBJECTS,
@@ -20,12 +22,12 @@ const CONTACT_INFO = [
     title: 'Dirección',
     lines: ['Cra. 5 # 32-33, Esmeralda', 'Cali, Valle del Cauca, Colombia'],
   },
-  { Icon: Phone, title: 'Teléfono', lines: ['+57 301 3318155', '+57 (2) 123-4568'] },
-  { Icon: Mail, title: 'Email', lines: ['centraldealuminioscyg@gmail.com', 'ventas@centralaluminiosdelvalle.com'] },
+  { Icon: Phone, title: 'Teléfono', lines: ['+57 301 3318155'] },
+  { Icon: Mail, title: 'Email', lines: ['centraldealuminioscyg@gmail.com'] },
   {
     Icon: Clock,
     title: 'Horario de Atención',
-    lines: ['Lunes - Viernes: 8:00 AM - 6:00 PM', 'Sábados: 8:00 AM - 12:00 PM'],
+    lines: ['Lunes - Viernes: 8:00 AM - 6:00 PM'],
   },
 ];
 
@@ -34,6 +36,7 @@ export const ContactPage = () => {
   const [form, setForm] = useState<ContactForm>(EMPTY_CONTACT_FORM);
   const [errors, setErrors] = useState<ContactFormErrors>({});
   const [state, setState] = useState<SubmitState>('idle');
+  const isDemoMode = !appConfig.contact.web3formsAccessKey && !appConfig.chatApi.baseUrl;
 
   const field = (name: keyof ContactForm) => ({
     value: form[name],
@@ -108,15 +111,29 @@ export const ContactPage = () => {
 
             <div className="mt-8">
               <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">Ubicación</h3>
-              <div className="flex h-64 items-center justify-center rounded-xl border border-gray-300 bg-gray-200 text-gray-600 dark:border-white/10 dark:bg-surface-dark-elevated dark:text-gray-400">
-                <MapPin className="mr-2 h-5 w-5" aria-hidden />
-                <span>Mapa de Google Maps — Esmeralda, Cali</span>
-              </div>
+              <iframe
+                title="Ubicación de Central de Aluminios del Valle en Google Maps"
+                src="https://www.google.com/maps?q=Cra.+5+%23+32-33,+Esmeralda,+Cali,+Valle+del+Cauca,+Colombia&output=embed"
+                className="h-64 w-full rounded-xl border border-gray-300 dark:border-white/10"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
 
           <Card>
             <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-50">Envíanos un Mensaje</h2>
+
+            {isDemoMode && (
+              <div
+                role="status"
+                className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+              >
+                Formulario en modo demo: los mensajes todavía no llegan a un correo. Configura{' '}
+                <code className="font-mono">VITE_WEB3FORMS_ACCESS_KEY</code> para activar el envío real.
+              </div>
+            )}
 
             <form onSubmit={onSubmit} noValidate className="space-y-6">
               <Input label="Nombre Completo" required autoComplete="name" placeholder="Tu nombre completo" {...field('name')} />
@@ -130,8 +147,15 @@ export const ContactPage = () => {
               <Button type="submit" variant="secondary" loading={state === 'submitting'} className="w-full" icon={<Send className="h-5 w-5" aria-hidden />}>
                 {state === 'submitting' ? 'Enviando…' : 'Enviar Mensaje'}
               </Button>
-              <p className="text-xs text-gray-500 dark:text-gray-400" aria-live="polite">
-                Horario de atención: Lunes a Viernes 8:00 AM – 6:00 PM
+              <p className="text-xs text-gray-500 dark:text-gray-400">
+                Al enviar autorizas el tratamiento de tus datos según el{' '}
+                <Link
+                  to="/privacy"
+                  className="underline underline-offset-4 transition-colors duration-300 hover:text-brand-400"
+                >
+                  Aviso de Privacidad
+                </Link>
+                . Horario de atención: Lunes a Viernes 8:00 AM – 6:00 PM
               </p>
             </form>
           </Card>

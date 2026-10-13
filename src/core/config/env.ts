@@ -11,6 +11,10 @@ export interface AppConfig {
     /** Vacío ⇒ estrategia `demo`. Con valor ⇒ estrategia `proxy`. */
     readonly baseUrl: string | null;
   };
+  readonly contact: {
+    /** Access key PÚBLICA de Web3Forms (diseñada para cliente; restringible por dominio). Vacío ⇒ sin envío real. */
+    readonly web3formsAccessKey: string | null;
+  };
   readonly sheets: {
     readonly apiKey: string | null;
     readonly spreadsheetId: string | null;
@@ -40,6 +44,7 @@ export function createConfig(env: ImportMetaEnv = import.meta.env): AppConfig {
 
   return Object.freeze({
     chatApi: { baseUrl: str(env.VITE_CHAT_API_URL) },
+    contact: { web3formsAccessKey: str(env.VITE_WEB3FORMS_ACCESS_KEY) },
     sheets: {
       apiKey: str(env.VITE_GOOGLE_SHEETS_API_KEY),
       spreadsheetId: str(env.VITE_GOOGLE_SHEETS_ID),
