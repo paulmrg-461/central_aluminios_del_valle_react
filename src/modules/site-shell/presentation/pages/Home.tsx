@@ -1,7 +1,7 @@
 import Hero from '../sections/Hero';
 import FeaturedProducts from '../sections/FeaturedProducts';
 import WhyChooseUs from '../sections/WhyChooseUs';
-import Testimonials from '../sections/Testimonials';
+import Sectors from '../sections/Sectors';
 import CallToAction from '../sections/CallToAction';
 import { Reveal } from '../../../../design-system';
 
@@ -16,7 +16,7 @@ const Home = () => {
         <WhyChooseUs />
       </Reveal>
       <Reveal>
-        <Testimonials />
+        <Sectors />
       </Reveal>
       <Reveal>
         <CallToAction />

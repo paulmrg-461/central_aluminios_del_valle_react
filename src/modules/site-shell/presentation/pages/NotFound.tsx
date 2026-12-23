@@ -6,6 +6,7 @@ const NotFound = () => {
     <div className="container-page section-pad">
       <EmptyState
         title="Página no encontrada"
+        titleAs="h1"
         description="La página que buscas no existe o fue movida. Regresa al inicio para continuar."
         action={
           <Link

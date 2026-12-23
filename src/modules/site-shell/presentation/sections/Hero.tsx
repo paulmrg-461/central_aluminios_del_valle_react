@@ -1,9 +1,17 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { whatsAppLink } from '../../../../core/config/site';
+
+const HERO_SRCSET_WIDTHS = [960, 1280, 1920] as const;
+
+const buildSrcSet = (base: string): string =>
+  HERO_SRCSET_WIDTHS.map((width) => `${base.replace('-w1920', `-w${width}`)} ${width}w`).join(', ');
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  // Solo se materializa el <img> de los slides ya visitados (evita descargar las 3 fotos a la vez).
+  const [seenSlides, setSeenSlides] = useState<ReadonlySet<number>>(() => new Set([0]));
   // Estado inicial: sin autoplay si el usuario pide movimiento reducido (WCAG 2.2.2 / 2.3.3)
   const [isPaused, setIsPaused] = useState(
     () =>
@@ -14,33 +22,37 @@ const Hero = () => {
 
   const slides = [
     {
-      image: '/images/39074318-w1920.jpg',
-      title: 'Soluciones Integrales en Aluminio',
-      subtitle: 'Calidad y diseño para tus proyectos en Cali, Bogotá y el Valle del Cauca',
-      cta: 'Ver Productos'
+      image: '/images/39074318-w1920.webp',
+      title: 'Perfiles de aluminio y vidrio con stock real en Cali',
+      subtitle:
+        'Importadores directos desde China. Precios de fábrica para talleres de aluminiería, constructoras y distribuidores del Valle del Cauca.',
     },
     {
-      image: '/images/7251996-w1920.jpg',
-      title: 'Vidrio Templado y Laminado',
-      subtitle: 'Elegancia y seguridad en cada proyecto arquitectónico',
-      cta: 'Conocer Más'
+      image: '/images/7251996-w1920.webp',
+      title: 'Sistemas 5020, 744, 8025, 7038 y 4215',
+      subtitle:
+        'Consulta existencias por referencia, agrega tus materiales a la cotización y envíala por WhatsApp en minutos.',
     },
     {
-      image: '/images/9211513-w1920.jpg',
-      title: 'Importadores Directos desde China',
-      subtitle: 'Vidrio y aluminio sin intermediarios: precio de fábrica para tu proyecto',
-      cta: 'Cotizar Ahora'
-    }
+      image: '/images/9211513-w1920.webp',
+      title: 'Despachos desde El Porvenir, Cali',
+      subtitle:
+        'Compra mayorista y detal con asesoría técnica. Entregas en Cali, el Valle del Cauca y despachos nacionales.',
+    },
   ];
 
   useEffect(() => {
     if (isPaused) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 5500);
 
     return () => clearInterval(timer);
   }, [slides.length, isPaused]);
+
+  useEffect(() => {
+    setSeenSlides((prev) => (prev.has(currentSlide) ? prev : new Set(prev).add(currentSlide)));
+  }, [currentSlide]);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
@@ -51,7 +63,7 @@ const Hero = () => {
   };
 
   return (
-    <section className="relative h-screen overflow-hidden">
+    <section className="relative h-[85vh] min-h-[560px] overflow-hidden">
       {/* Slider Container */}
       <div className="relative h-full">
         {slides.map((slide, index) => (
@@ -62,21 +74,25 @@ const Hero = () => {
             }`}
             aria-hidden={index === currentSlide ? undefined : true}
           >
-            <div className="h-full">
-              <img
-                src={slide.image}
-                alt=""
-                width="1920"
-                height="1280"
-                className="h-full w-full object-cover"
-                loading={index === 0 ? 'eager' : 'lazy'}
-                decoding="async"
-                ref={(element) => {
-                  if (element && index === 0) element.setAttribute('fetchpriority', 'high');
-                }}
-              />
+            <div className="h-full bg-black">
+              {seenSlides.has(index) && (
+                <img
+                  src={slide.image}
+                  srcSet={buildSrcSet(slide.image)}
+                  sizes="100vw"
+                  alt=""
+                  width="1920"
+                  height="1079"
+                  className="h-full w-full object-cover"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  ref={(element) => {
+                    if (element && index === 0) element.setAttribute('fetchpriority', 'high');
+                  }}
+                />
+              )}
               {/* Contraste AA: mínimo 55% de negro bajo el texto blanco */}
-              <div className="absolute inset-0 bg-linear-to-b from-black/60 via-black/55 to-black/80"></div>
+              <div className="absolute inset-0 bg-linear-to-b from-black/65 via-black/60 to-black/85"></div>
             </div>
           </div>
         ))}
@@ -95,18 +111,21 @@ const Hero = () => {
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/products"
+              to="/inventory"
               className="bg-brand-400 text-black px-8 py-3.5 rounded-lg font-semibold shadow-lg transition-all duration-300 hover:bg-brand-500 hover:shadow-xl flex items-center justify-center gap-2"
             >
-              <span>{slides[currentSlide].cta}</span>
+              <span>Ver inventario</span>
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
             </Link>
-            <Link
-              to="/contact"
-              className="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold transition-colors duration-300 hover:bg-white hover:text-gray-900"
+            <a
+              href={whatsAppLink('Hola, quiero cotizar perfiles de aluminio y vidrio. ¿Me ayudan?')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold transition-colors duration-300 hover:bg-white hover:text-gray-900 flex items-center justify-center gap-2"
             >
-              Contactar
-            </Link>
+              <MessageCircle className="w-5 h-5" aria-hidden="true" />
+              <span>Cotizar por WhatsApp</span>
+            </a>
           </div>
         </div>
       </div>

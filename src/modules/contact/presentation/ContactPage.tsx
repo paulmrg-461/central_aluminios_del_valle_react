@@ -1,9 +1,19 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { Button, Card, Input, Select, Textarea } from '../../../design-system';
 import { useToast } from '../../../notifications';
-import { appConfig } from '../../../core/config/env';
+import {
+  ADDRESS_LANDMARK,
+  ADDRESS_LINES,
+  appConfig,
+  EMAIL,
+  HOURS,
+  MAP_QUERY,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  whatsAppLink,
+} from '../../../core/config';
 import { userMessageFor } from '../../../core/result/errors';
 import {
   CONTACT_SUBJECTS,
@@ -20,16 +30,28 @@ const CONTACT_INFO = [
   {
     Icon: MapPin,
     title: 'Dirección',
-    lines: ['Cra. 5 # 32-33, Esmeralda', 'Cali, Valle del Cauca, Colombia'],
+    lines: [ADDRESS_LINES[0], `${ADDRESS_LINES[1]} · ${ADDRESS_LANDMARK}`],
   },
-  { Icon: Phone, title: 'Teléfono', lines: ['+57 301 3318155'] },
-  { Icon: Mail, title: 'Email', lines: ['centraldealuminioscyg@gmail.com'] },
+  { Icon: Phone, title: 'Teléfono', lines: [PHONE_DISPLAY] },
+  { Icon: Mail, title: 'Email', lines: [EMAIL] },
   {
     Icon: Clock,
     title: 'Horario de Atención',
-    lines: ['Lunes - Viernes: 8:00 AM - 6:00 PM'],
+    lines: [HOURS],
   },
 ];
+
+/** Mensaje de WhatsApp con los datos del formulario si ya fueron escritos. */
+function buildContactWhatsAppMessage(form: ContactForm): string {
+  const lines = ['Hola, quiero hacer una consulta a Central de Aluminios del Valle.'];
+  if (form.name.trim()) lines.push(`Nombre: ${form.name.trim()}`);
+  if (form.subject) {
+    const subject = CONTACT_SUBJECTS.find((item) => item.value === form.subject)?.label;
+    if (subject) lines.push(`Asunto: ${subject}`);
+  }
+  if (form.message.trim()) lines.push(`Mensaje: ${form.message.trim()}`);
+  return lines.join('\n');
+}
 
 export const ContactPage = () => {
   const { push } = useToast();
@@ -82,8 +104,8 @@ export const ContactPage = () => {
         <div className="mb-12 text-center">
           <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-50 md:text-5xl">Contáctanos</h1>
           <p className="mx-auto max-w-3xl text-xl text-gray-600 dark:text-gray-300">
-            Estamos aquí para ayudarte con tu proyecto. Ponte en contacto con nosotros y obtén una cotización
-            personalizada.
+            ¿Necesitas cotizar perfiles de aluminio, accesorios o vidrio? Escríbenos por WhatsApp para
+            una respuesta más rápida o envíanos el formulario con los detalles de tu proyecto.
           </p>
         </div>
 
@@ -100,7 +122,7 @@ export const ContactPage = () => {
                   <div>
                     <h3 className="mb-1 font-semibold text-gray-900 dark:text-gray-100">{title}</h3>
                     {lines.map((line) => (
-                      <p key={line} className="text-gray-600 dark:text-gray-300">
+                      <p key={line} className="break-words text-gray-600 dark:text-gray-300">
                         {line}
                       </p>
                     ))}
@@ -109,11 +131,30 @@ export const ContactPage = () => {
               ))}
             </div>
 
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a
+                href={whatsAppLink('Hola, quiero cotizar perfiles de aluminio y vidrio.')}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden />
+                Cotizar por WhatsApp
+              </a>
+              <a
+                href={PHONE_HREF}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-surface-dark dark:text-gray-100 dark:hover:bg-white/10"
+              >
+                <Phone className="h-5 w-5" aria-hidden />
+                Llamar
+              </a>
+            </div>
+
             <div className="mt-8">
               <h3 className="mb-4 text-lg font-semibold text-gray-900 dark:text-gray-100">Ubicación</h3>
               <iframe
                 title="Ubicación de Central de Aluminios del Valle en Google Maps"
-                src="https://www.google.com/maps?q=Cra.+5+%23+32-33,+Esmeralda,+Cali,+Valle+del+Cauca,+Colombia&output=embed"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&output=embed`}
                 className="h-64 w-full rounded-xl border border-gray-300 dark:border-white/10"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -130,8 +171,9 @@ export const ContactPage = () => {
                 role="status"
                 className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
               >
-                Formulario en modo demo: los mensajes todavía no llegan a un correo. Configura{' '}
-                <code className="font-mono">VITE_WEB3FORMS_ACCESS_KEY</code> para activar el envío real.
+                El envío por correo está en modo demostración y los mensajes no llegan a una bandeja.
+                Para atención inmediata, usa el botón de WhatsApp. También puedes enviar este formulario
+                por WhatsApp con el botón de abajo.
               </div>
             )}
 
@@ -142,11 +184,20 @@ export const ContactPage = () => {
                 <Input label="Teléfono" type="tel" autoComplete="tel" placeholder="+57 300 123 4567" {...field('phone')} />
               </div>
               <Select label="Asunto" required options={CONTACT_SUBJECTS} {...field('subject')} />
-              <Textarea label="Mensaje" required rows={6} placeholder="Cuéntanos sobre tu proyecto…" {...field('message')} />
+              <Textarea label="Mensaje" required rows={6} placeholder="Cuéntanos qué referencias o cantidades necesitas…" {...field('message')} />
 
               <Button type="submit" variant="secondary" loading={state === 'submitting'} className="w-full" icon={<Send className="h-5 w-5" aria-hidden />}>
                 {state === 'submitting' ? 'Enviando…' : 'Enviar Mensaje'}
               </Button>
+              <a
+                href={whatsAppLink(buildContactWhatsAppMessage(form))}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
+              >
+                <MessageCircle className="h-5 w-5" aria-hidden />
+                Enviar por WhatsApp
+              </a>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Al enviar autorizas el tratamiento de tus datos según el{' '}
                 <Link
@@ -155,7 +206,7 @@ export const ContactPage = () => {
                 >
                   Aviso de Privacidad
                 </Link>
-                . Horario de atención: Lunes a Viernes 8:00 AM – 6:00 PM
+                . Horario de atención: {HOURS}
               </p>
             </form>
           </Card>

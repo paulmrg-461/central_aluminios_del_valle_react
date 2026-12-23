@@ -6,13 +6,13 @@ const Privacy = () => {
           Aviso de Privacidad
         </h1>
         <p className="mb-8 text-sm text-gray-500 dark:text-gray-400">
-          Última actualización: 13 de octubre de 2026
+          Última actualización: 23 de diciembre de 2026
         </p>
 
         <div className="space-y-6 text-gray-600 leading-relaxed dark:text-gray-300">
           <p>
             Central de Aluminios del Valle (en adelante, “el responsable”), con domicilio en
-            Cra. 5 # 32-33, Esmeralda, Cali, Valle del Cauca, Colombia, es responsable del
+            Cra. 5 # 32-33, Barrio El Porvenir, Cali, Valle del Cauca, Colombia, es responsable del
             tratamiento de sus datos personales conforme a la Ley 1581 de 2012 y al Decreto
             1377 de 2013 de Colombia.
           </p>

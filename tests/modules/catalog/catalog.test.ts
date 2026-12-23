@@ -8,8 +8,8 @@ const products: readonly Product[] = [
 ];
 
 const projects: readonly Project[] = [
-  { id: 1, title: 'Torre Norte', category: 'commercial', location: 'Cali', year: '2024', description: '', image: '', details: [] },
-  { id: 2, title: 'Casa Maya', category: 'residential', location: 'Jamundí', year: '2023', description: '', image: '', details: [] },
+  { id: 1, title: 'Fachada comercial', category: 'commercial', systems: 'Sistema 8025', description: '', image: '', details: [] },
+  { id: 2, title: 'Ventanería residencial', category: 'residential', systems: 'Sistema 5020', description: '', image: '', details: [] },
 ];
 
 describe('catalog: filterProducts', () => {

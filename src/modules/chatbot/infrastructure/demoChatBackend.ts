@@ -28,14 +28,14 @@ const RESPONSES: Record<ChatIntent, (input: ChatInput) => ChatReply> = {
   },
   quote: () => ({
     message:
-      'Con gusto preparo una cotización. Cuéntame qué productos necesitas y para qué tipo de proyecto (residencial, comercial o industrial).',
+      'Con gusto te ayudamos con la cotización. Cuéntame qué referencias necesitas (ej. CABEZAL 5020 BP) y las cantidades. También puedes armar tu lista en /inventory y enviarla por WhatsApp al +57 301 3318155.',
     type: 'quote',
-    suggestions: ['Proyecto residencial', 'Proyecto comercial', 'Proyecto industrial'],
+    suggestions: ['Ver inventario', 'Solicitar lista de precios', 'Hablar con asesor'],
   }),
   company: () => ({
-    message: `Central de Aluminios del Valle tiene más de 20 años de experiencia en soluciones de aluminio y vidrio en el Valle del Cauca. Horario: ${OFFICE_HOURS}. ¿Qué te gustaría saber?`,
+    message: `Central de Aluminios del Valle es importador directo de perfiles de aluminio, accesorios y vidrio desde China, con stock local en Cali (Cra. 5 # 32-33, Barrio El Porvenir, cerca a la Galería). Atendemos talleres de aluminiería, constructoras y distribuidores. Horario: ${OFFICE_HOURS}. ¿Qué te gustaría saber?`,
     type: 'text',
-    suggestions: ['Nuestra historia', 'Proyectos realizados', 'Certificaciones'],
+    suggestions: ['Ver inventario', 'Solicitar cotización', 'Cómo llegar'],
   }),
   general: () => ({
     message:

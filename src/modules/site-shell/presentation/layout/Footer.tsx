@@ -1,6 +1,16 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail, Clock, Facebook, Instagram, Linkedin } from 'lucide-react';
+import { MapPin, Phone, Mail, Clock, MessageCircle, Navigation } from 'lucide-react';
 import logo from '../../../../assets/logo.png';
+import {
+  ADDRESS_LANDMARK,
+  ADDRESS_LINES,
+  EMAIL,
+  HOURS,
+  MAP_LINK,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  whatsAppLink,
+} from '../../../../core/config/site';
 
 const Footer = () => {
   return (
@@ -10,9 +20,9 @@ const Footer = () => {
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-3 mb-4">
-              <img 
-                src={logo} 
-                alt="Central de Aluminios del Valle" 
+              <img
+                src={logo}
+                alt="Central de Aluminios del Valle"
                 width="2362"
                 height="1181"
                 className="h-14 w-auto"
@@ -22,9 +32,8 @@ const Footer = () => {
               </div>
             </div>
             <p className="text-gray-300 text-sm leading-relaxed">
-              Importadores directos de vidrio y aluminio desde China. Especialistas en
-              soluciones para construcción y arquitectura con más de 20 años de
-              experiencia en el Valle del Cauca, Cali y Bogotá.
+              Importadores directos de perfiles de aluminio, accesorios y vidrio desde China. Atendemos
+              talleres de aluminiería, constructoras y distribuidores en Cali, el Valle del Cauca y toda Colombia.
             </p>
           </div>
 
@@ -35,8 +44,10 @@ const Footer = () => {
               {[
                 { to: '/', label: 'Inicio' },
                 { to: '/products', label: 'Productos' },
+                { to: '/inventory', label: 'Inventario' },
                 { to: '/about', label: 'Nosotros' },
-                { to: '/portfolio', label: 'Portafolio' },
+                { to: '/portfolio', label: 'Aplicaciones' },
+                { to: '/blog', label: 'Blog' },
                 { to: '/contact', label: 'Contacto' },
               ].map((link) => (
                 <li key={link.to}>
@@ -51,16 +62,25 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Services */}
+          {/* Lines */}
           <div>
-            <h2 className="text-lg font-semibold mb-4 font-poppins">Servicios</h2>
+            <h2 className="text-lg font-semibold mb-4 font-poppins">Líneas</h2>
             <ul className="space-y-2 text-gray-300">
-              <li>Perfiles de Aluminio</li>
-              <li>Soluciones en Vidrio</li>
-              <li>Fabricación Personalizada</li>
-              <li>Instalación Profesional</li>
-              <li>Mantenimiento</li>
+              <li>Sistemas 5020, 744, 8025, 7038 y 4215</li>
+              <li>Tubulares T y canales U</li>
+              <li>Línea ALN y mosquiteros</li>
+              <li>Accesorios para aluminiería</li>
+              <li>Vidrio y soluciones a medida</li>
             </ul>
+            <a
+              href={whatsAppLink('Hola, quiero recibir la lista de precios y disponibilidad de productos.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-400 px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-brand-500"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden />
+              Pedir precios por WhatsApp
+            </a>
           </div>
 
           {/* Contact Info */}
@@ -70,42 +90,37 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <MapPin className="w-5 h-5 text-brand-400 mt-0.5 shrink-0" />
                 <p className="text-gray-300 text-sm">
-                  Cra. 5 # 32-33, Esmeralda<br />
-                  Cali, Valle del Cauca, Colombia
+                  {ADDRESS_LINES[0]}<br />
+                  {ADDRESS_LINES[1]}<br />
+                  <span className="text-gray-400">{ADDRESS_LANDMARK}</span>
                 </p>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-brand-400 shrink-0" />
-                <p className="text-gray-300 text-sm">+57 301 3318155</p>
+                <a href={PHONE_HREF} className="text-gray-300 text-sm hover:text-brand-400">
+                  {PHONE_DISPLAY}
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-brand-400 shrink-0" />
-                <p className="text-gray-300 text-sm">centraldealuminioscyg@gmail.com</p>
+                <a href={`mailto:${EMAIL}`} className="break-all text-gray-300 text-sm hover:text-brand-400">
+                  {EMAIL}
+                </a>
               </div>
               <div className="flex items-center space-x-3">
                 <Clock className="w-5 h-5 text-brand-400 shrink-0" />
-                <p className="text-gray-300 text-sm">Lun - Vie: 8:00 AM - 6:00 PM</p>
+                <p className="text-gray-300 text-sm">{HOURS}</p>
               </div>
-            </div>
-
-            {/* Social Media */}
-            <div className="mt-6">
-              <h3 className="text-sm font-semibold mb-3">Síguenos</h3>
-              <div className="flex gap-1">
-                {[
-                  { label: 'Facebook', Icon: Facebook },
-                  { label: 'Instagram', Icon: Instagram },
-                  { label: 'LinkedIn', Icon: Linkedin },
-                ].map(({ label, Icon }) => (
-                  <a
-                    key={label}
-                    href="#"
-                    aria-label={label}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-gray-300 transition-colors duration-300 hover:bg-white/10 hover:text-brand-400"
-                  >
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </a>
-                ))}
+              <div className="flex items-center space-x-3">
+                <Navigation className="w-5 h-5 text-brand-400 shrink-0" />
+                <a
+                  href={MAP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 text-sm underline-offset-4 hover:text-brand-400 hover:underline"
+                >
+                  Cómo llegar en Google Maps
+                </a>
               </div>
             </div>
           </div>

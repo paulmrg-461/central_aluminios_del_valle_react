@@ -1,9 +1,23 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { AlertTriangle, CheckCircle, Clock, Database, Package, RefreshCw } from 'lucide-react';
+import { AlertTriangle, CheckCircle, Clock, Database, Package, Plus, RefreshCw, Send, Trash2 } from 'lucide-react';
 import { Badge, Button, Card, DataSection, EmptyState, SearchField, SkeletonList } from '../../../design-system';
 import { useToast } from '../../../notifications';
 import { logger } from '../../../core/telemetry/logger';
-import { classifyStock, filterItems, paginate, summarize, type InventoryItem, type StockFilter } from '../domain/inventory';
+import { whatsAppLink } from '../../../core/config/site';
+import {
+  addQuoteLine,
+  buildQuoteMessage,
+  classifyStock,
+  FAMILY_LABELS,
+  filterItems,
+  paginate,
+  setQuoteQuantity,
+  summarize,
+  type InventoryFamily,
+  type InventoryItem,
+  type QuoteLine,
+  type StockFilter,
+} from '../domain/inventory';
 import { useInventory } from '../application/useInventory';
 
 const PAGE_SIZE = 15;
@@ -21,10 +35,24 @@ const stockBadge = (quantity: number) => {
   return { tone: 'success' as const, Icon: CheckCircle };
 };
 
-const FILTERS: ReadonlyArray<{ value: StockFilter; label: string }> = [
+const STOCK_FILTERS: ReadonlyArray<{ value: StockFilter; label: string }> = [
   { value: 'all', label: 'Todos' },
   { value: 'low', label: 'Stock bajo' },
   { value: 'out', label: 'Sin stock' },
+];
+
+const FAMILY_FILTERS: ReadonlyArray<InventoryFamily> = [
+  'all',
+  '5020',
+  '744',
+  '8025',
+  '7038',
+  '4215',
+  'tubulares',
+  'canales',
+  'aln',
+  'mosquiteros',
+  'otros',
 ];
 
 export const InventoryPage = () => {
@@ -32,17 +60,20 @@ export const InventoryPage = () => {
   const { push } = useToast();
   const [query, setQuery] = useState('');
   const [stock, setStock] = useState<StockFilter>('all');
+  const [family, setFamily] = useState<InventoryFamily>('all');
+  const [quote, setQuote] = useState<readonly QuoteLine[]>([]);
   const [visiblePages, setVisiblePages] = useState(1);
   const sentinel = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(
-    () => filterItems(data?.items ?? [], { text: query, stock }),
-    [data, query, stock],
+    () => filterItems(data?.items ?? [], { text: query, stock, family }),
+    [data, query, stock, family],
   );
   const visible = useMemo(() => paginate(filtered, visiblePages, PAGE_SIZE), [filtered, visiblePages]);
   const summary = useMemo(() => summarize(data?.items ?? []), [data]);
+  const period = data ? new Date(data.updatedAt).getFullYear() : null;
 
-  useEffect(() => setVisiblePages(1), [query, stock]);
+  useEffect(() => setVisiblePages(1), [query, stock, family]);
 
   useEffect(() => {
     const node = sentinel.current;
@@ -68,8 +99,23 @@ export const InventoryPage = () => {
     );
   };
 
+  const addToQuote = (name: string) => {
+    setQuote((lines) => addQuoteLine(lines, name));
+    logger.info('quote_add_item', { name });
+    push({ variant: 'success', title: 'Referencia agregada a tu cotización', description: name });
+  };
+
+  const onChangeQuantity = (name: string, raw: string) => {
+    setQuote((lines) => setQuoteQuantity(lines, name, Number.parseInt(raw, 10) || 0));
+  };
+
+  const quoteQuantityByName = useMemo(
+    () => new Map(quote.map((line) => [line.name, line.quantity])),
+    [quote],
+  );
+
   return (
-    <div className="min-h-screen bg-gray-50 py-8 dark:bg-surface-dark">
+    <div className="min-h-screen bg-gray-50 pb-12 pt-32 dark:bg-surface-dark">
       <div className="container-page">
         <Card className="mb-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -78,13 +124,15 @@ export const InventoryPage = () => {
                 <Package className="mr-3 text-brand-500" aria-hidden />
                 Inventario
               </h1>
-              <p className="mt-1 text-gray-600 dark:text-gray-300">Sistema 5020 — existencias en tiempo real</p>
+              <p className="mt-1 text-gray-600 dark:text-gray-300">
+                Perfiles, accesorios y vidrio — corte {period ?? '2025'}
+              </p>
             </div>
             <div className="flex flex-wrap items-center gap-4">
               {data && (
                 <span className="flex items-center text-sm text-gray-500 dark:text-gray-400">
                   <Clock className="mr-1 h-4 w-4" aria-hidden />
-                  Actualizado: {new Date(data.updatedAt).toLocaleString('es-CO')}
+                  Actualizado: {new Date(data.updatedAt).toLocaleDateString('es-CO')}
                 </span>
               )}
               <Button variant="secondary" onClick={() => void onRefresh()} loading={loading} icon={<RefreshCw className="h-4 w-4" aria-hidden />}>
@@ -98,16 +146,16 @@ export const InventoryPage = () => {
           <div className="mb-6 flex items-start gap-3 rounded-lg border border-yellow-200 bg-yellow-50 p-4 text-sm text-yellow-900 dark:border-yellow-700 dark:bg-yellow-900/20 dark:text-yellow-200" role="status">
             <Database className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
             <p>
-              <strong>Snapshot local:</strong> Google Sheets no está configurada. Se muestran los datos reales de{' '}
-              <code>docs/INVENTARIO.xlsx</code> (ver fecha de actualización arriba) — pueden no reflejar el stock más
-              reciente.
+              <strong>Corte {period ?? '2025'}:</strong> no hay conexión en vivo con Google Sheets. Se muestran
+              las existencias del último archivo de inventario cargado ({period ?? '2025'}). Confirma disponibilidad
+              y precios por WhatsApp antes de comprar.
             </p>
           </div>
         )}
 
         <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { label: 'Total productos', value: summary.totalItems.toLocaleString('es-CO'), Icon: Package },
+            { label: 'Total referencias', value: summary.totalItems.toLocaleString('es-CO'), Icon: Package },
             { label: 'Unidades totales', value: summary.totalQuantity.toLocaleString('es-CO'), Icon: Database },
             { label: 'Stock bajo', value: summary.lowStock.toLocaleString('es-CO'), Icon: AlertTriangle },
             { label: 'Sin stock', value: summary.outOfStock.toLocaleString('es-CO'), Icon: AlertTriangle },
@@ -133,12 +181,12 @@ export const InventoryPage = () => {
             <SearchField
               value={query}
               onValueChange={onSearch}
-              placeholder="Buscar producto…"
+              placeholder="Buscar por referencia (ej. CABEZAL 5020, T244)…"
               label="Buscar productos del inventario"
               className="md:max-w-sm md:flex-1"
             />
             <div role="group" aria-label="Filtrar por estado de stock" className="flex flex-wrap gap-2">
-              {FILTERS.map(({ value, label }) => (
+              {STOCK_FILTERS.map(({ value, label }) => (
                 <button
                   key={value}
                   type="button"
@@ -154,6 +202,23 @@ export const InventoryPage = () => {
                 </button>
               ))}
             </div>
+          </div>
+          <div role="group" aria-label="Filtrar por sistema o línea" className="mt-4 flex flex-wrap gap-2">
+            {FAMILY_FILTERS.map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={family === value}
+                onClick={() => setFamily(value)}
+                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                  family === value
+                    ? 'bg-accent-600 text-white shadow-sm'
+                    : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-surface-dark-elevated dark:text-gray-300 dark:hover:bg-gray-700'
+                }`}
+              >
+                {FAMILY_LABELS[value]}
+              </button>
+            ))}
           </div>
         </Card>
 
@@ -178,18 +243,19 @@ export const InventoryPage = () => {
               <EmptyState
                 title="Sin resultados"
                 description={
-                  query || stock !== 'all'
-                    ? 'No hay productos que coincidan con tu búsqueda o filtro.'
+                  query || stock !== 'all' || family !== 'all'
+                    ? 'No hay productos que coincidan con tu búsqueda o filtros.'
                     : 'El inventario está vacío.'
                 }
                 action={
-                  query || stock !== 'all' ? (
+                  query || stock !== 'all' || family !== 'all' ? (
                     <Button
                       variant="outline"
                       size="sm"
                       onClick={() => {
                         setQuery('');
                         setStock('all');
+                        setFamily('all');
                       }}
                     >
                       Limpiar filtros
@@ -203,7 +269,7 @@ export const InventoryPage = () => {
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-surface-dark-elevated">
                   <tr>
-                    {['Producto', 'Cantidad', 'Estado', 'Fila'].map((heading) => (
+                    {['Producto', 'Cantidad', 'Estado', 'Cotizar'].map((heading) => (
                       <th
                         key={heading}
                         scope="col"
@@ -217,6 +283,7 @@ export const InventoryPage = () => {
                 <tbody className="divide-y divide-gray-100 dark:divide-gray-700/60">
                   {visible.map((item: InventoryItem) => {
                     const { tone, Icon } = stockBadge(item.quantity);
+                    const inQuote = quoteQuantityByName.get(item.name) ?? 0;
                     return (
                       <tr key={`${item.name}-${item.row}`} className="hover:bg-gray-50 dark:hover:bg-surface-dark-elevated/60">
                         <td className="px-6 py-4 text-sm font-medium text-gray-900 dark:text-gray-100">{item.name}</td>
@@ -226,7 +293,17 @@ export const InventoryPage = () => {
                             {STOCK_LABEL[classifyStock(item.quantity)]}
                           </Badge>
                         </td>
-                        <td className="px-6 py-4 text-sm text-gray-500 dark:text-gray-400">Fila {item.row}</td>
+                        <td className="px-6 py-4">
+                          <Button
+                            variant={inQuote > 0 ? 'secondary' : 'outline'}
+                            size="sm"
+                            icon={inQuote > 0 ? <CheckCircle className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
+                            onClick={() => addToQuote(item.name)}
+                            aria-label={`Agregar ${item.name} a la cotización`}
+                          >
+                            {inQuote > 0 ? `En cotización (${inQuote})` : 'Agregar'}
+                          </Button>
+                        </td>
                       </tr>
                     );
                   })}
@@ -242,7 +319,57 @@ export const InventoryPage = () => {
             )}
           </DataSection>
         </Card>
+        <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
+          Las cantidades son de referencia del corte {period ?? '2025'}. Las referencias se agrupan por sistema
+          ({FAMILY_LABELS['5020']}, {FAMILY_LABELS['744']}, {FAMILY_LABELS['8025']}, {FAMILY_LABELS['7038']}, {FAMILY_LABELS['4215']}) y línea
+          ({FAMILY_LABELS.tubulares}, {FAMILY_LABELS.canales}, {FAMILY_LABELS.aln}, {FAMILY_LABELS.mosquiteros}).
+        </p>
       </div>
+
+      {quote.length > 0 && (
+        <div className="fixed bottom-6 left-4 right-20 z-40 rounded-xl border border-gray-200 bg-white p-4 shadow-card-hover md:right-auto md:w-[440px] dark:border-white/10 dark:bg-surface-dark-elevated">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-gray-900 dark:text-gray-50">
+              Cotización: {quote.reduce((total, line) => total + line.quantity, 0)} unidades · {quote.length} referencias
+            </p>
+            <button
+              type="button"
+              onClick={() => setQuote([])}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/10"
+              aria-label="Vaciar cotización"
+            >
+              <Trash2 className="h-4 w-4" aria-hidden />
+              Vaciar
+            </button>
+          </div>
+          <ul className="mb-3 max-h-32 space-y-1 overflow-y-auto text-sm text-gray-700 dark:text-gray-200">
+            {quote.map((line) => (
+              <li key={line.name} className="flex items-center justify-between gap-2">
+                <span className="truncate">{line.name}</span>
+                <label className="flex shrink-0 items-center gap-1">
+                  <span className="sr-only">Cantidad de {line.name}</span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={line.quantity}
+                    onChange={(event) => onChangeQuantity(line.name, event.target.value)}
+                    className="w-16 rounded-md border border-gray-300 bg-white px-2 py-1 text-right text-sm text-gray-900 dark:border-gray-600 dark:bg-surface-dark dark:text-gray-100"
+                  />
+                </label>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={whatsAppLink(buildQuoteMessage(quote))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1ebe57]"
+          >
+            <Send className="h-4 w-4" aria-hidden />
+            Enviar cotización por WhatsApp
+          </a>
+        </div>
+      )}
     </div>
   );
 };

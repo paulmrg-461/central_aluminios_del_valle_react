@@ -38,3 +38,8 @@ docs/
 !public/og.png
 !public/icons/*.png
 !public/images/*.jpg
+!public/images/*.webp
+
+# Artefactos de Playwright
+test-results/
+playwright-report/

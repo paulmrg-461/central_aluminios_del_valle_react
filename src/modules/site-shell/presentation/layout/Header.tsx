@@ -1,25 +1,35 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail } from 'lucide-react';
+import { Menu, X, Phone, Mail, MessageCircle } from 'lucide-react';
 import logoDark from '../../../../assets/logo_dark.png';
 import logoLight from '../../../../assets/logo.png';
 import { ThemeToggle, useTheme } from '../../../../design-system';
+import {
+  EMAIL,
+  HOURS,
+  PHONE_DISPLAY,
+  PHONE_HREF,
+  whatsAppLink,
+} from '../../../../core/config/site';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Inicio' },
   { path: '/products', label: 'Productos' },
   { path: '/inventory', label: 'Inventario' },
   { path: '/about', label: 'Nosotros' },
-  { path: '/portfolio', label: 'Portafolio' },
+  { path: '/portfolio', label: 'Aplicaciones' },
   { path: '/blog', label: 'Blog' },
-  { path: '/contact', label: 'Contacto' }
+  { path: '/contact', label: 'Contacto' },
 ] as const;
+
+const WHATSAPP_HEADER_MESSAGE = 'Hola, quiero cotizar perfiles de aluminio y vidrio.';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const location = useLocation();
   const { resolved } = useTheme();
+  const quoteHref = whatsAppLink(WHATSAPP_HEADER_MESSAGE);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -64,17 +74,17 @@ const Header = () => {
       <div className="bg-gray-900 py-2 px-4 text-sm text-gray-200 hidden md:block">
         <div className="container-page flex justify-between items-center">
           <div className="flex items-center space-x-4">
-            <a href="tel:+573013318155" className="flex items-center space-x-2 py-1 hover:text-brand-400 transition-colors">
+            <a href={PHONE_HREF} className="flex items-center space-x-2 py-1 hover:text-brand-400 transition-colors">
               <Phone className="w-4 h-4" aria-hidden="true" />
-              <span>+57 301 3318155</span>
+              <span>{PHONE_DISPLAY}</span>
             </a>
-            <a href="mailto:centraldealuminioscyg@gmail.com" className="flex items-center space-x-2 py-1 hover:text-brand-400 transition-colors">
+            <a href={`mailto:${EMAIL}`} className="flex items-center space-x-2 py-1 hover:text-brand-400 transition-colors">
               <Mail className="w-4 h-4" aria-hidden="true" />
-              <span>centraldealuminioscyg@gmail.com</span>
+              <span>{EMAIL}</span>
             </a>
           </div>
           <div className="text-sm">
-            Horario: Lunes - Viernes 8:00 AM - 6:00 PM
+            {HOURS} · El Porvenir, Cali
           </div>
         </div>
       </div>
@@ -96,7 +106,8 @@ const Header = () => {
           {/* Desktop Navigation (lg: entre md y lg el menú desbordaba el header) */}
           <div className="hidden lg:flex items-center space-x-5 xl:space-x-6">
             {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.path;
+              const active = location.pathname === item.path ||
+                (item.path !== '/' && location.pathname.startsWith(item.path));
               return (
                 <Link
                   key={item.path}
@@ -113,12 +124,15 @@ const Header = () => {
               );
             })}
             <ThemeToggle />
-            <Link
-              to="/contact"
-              className="bg-accent-600 px-6 py-3 text-sm font-semibold text-white rounded-lg shadow-sm transition-colors duration-300 hover:bg-accent-700"
+            <a
+              href={quoteHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-accent-600 px-6 py-3 text-sm font-semibold text-white rounded-lg shadow-sm transition-colors duration-300 hover:bg-accent-700"
             >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Cotizar
-            </Link>
+            </a>
           </div>
 
           {/* Mobile: theme toggle + menu button */}
@@ -144,7 +158,8 @@ const Header = () => {
             className="lg:hidden animate-slide-up mt-4 py-4 border-t border-gray-200 dark:border-white/10"
           >
             {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.path;
+              const active = location.pathname === item.path ||
+                (item.path !== '/' && location.pathname.startsWith(item.path));
               return (
                 <Link
                   key={item.path}
@@ -161,13 +176,16 @@ const Header = () => {
                 </Link>
               );
             })}
-            <Link
-              to="/contact"
-              className="block mt-4 mx-4 bg-accent-600 text-white px-6 py-3 rounded-lg font-semibold text-center hover:bg-accent-700 transition-colors duration-300"
+            <a
+              href={quoteHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 mx-4 flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-accent-700"
               onClick={() => setIsMenuOpen(false)}
             >
-              Cotizar
-            </Link>
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Cotizar por WhatsApp
+            </a>
           </div>
         )}
       </nav>

@@ -1,31 +1,31 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Shield, Wrench, Award } from 'lucide-react';
+import { ArrowRight, Layers, Frame, Package } from 'lucide-react';
 
 const FeaturedProducts = () => {
   const products = [
     {
       id: 1,
-      title: 'Perfiles de Aluminio',
-      description: 'Perfiles estructurales y decorativos de alta calidad para todo tipo de construcciones.',
-      image: '/images/19825178-w500.jpg',
-      features: ['Resistencia superior', 'Múltiples acabados', 'Fácil instalación'],
-      icon: Shield
+      title: 'Sistemas de perfiles',
+      description: 'Líneas 5020, 744, 8025, 7038 y 4215 con disponibilidad por referencia y acabado.',
+      image: '/images/19825178-w500.webp',
+      features: ['Cabezal, sillar, jamba y traslape', 'Enganches y horizontales', 'NAT, BP y NEG'],
+      icon: Layers
     },
     {
       id: 2,
-      title: 'Soluciones en Vidrio',
-      description: 'Vidrio templado, laminado y decorativo para espacios modernos y funcionales.',
-      image: '/images/210158-w500.jpg',
-      features: ['Vidrio templado', 'Diseños personalizados', 'Instalación profesional'],
-      icon: Award
+      title: 'Tubulares, canales y línea ALN',
+      description: 'Tubulares T, canales U y referencias ALN para cerramientos y divisiones.',
+      image: '/images/1117452-w500.webp',
+      features: ['T244, T215, T103 y más', 'Canales U66, U68, U71, U78', 'Línea ALN y mosquiteros'],
+      icon: Frame
     },
     {
       id: 3,
-      title: 'Fabricación Personalizada',
-      description: 'Diseños únicos adaptados a tus necesidades específicas con la mejor calidad.',
-      image: '/images/1117452-w500.jpg',
-      features: ['Diseño exclusivo', 'Medidas precisas', 'Acabados premium'],
-      icon: Wrench
+      title: 'Accesorios y vidrio',
+      description: 'Todo lo necesario para completar tu pedido en un solo lugar: accesorios por sistema y vidrio a medida.',
+      image: '/images/1117452-w500.webp',
+      features: ['Enganches, traslapes y sillares', 'Rodamientos, chapas y empaques', 'Cotización de vidrio según medida'],
+      icon: Package
     }
   ];
 
@@ -34,11 +34,11 @@ const FeaturedProducts = () => {
       <div className="container-page">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-gray-50 mb-4 font-poppins">
-            Nuestros Productos Destacados
+            Qué encuentras en Central de Aluminios del Valle
           </h2>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto font-open-sans">
-            Importamos directamente desde China y fabricamos soluciones en aluminio y vidrio
-            para los proyectos más exigentes de Colombia.
+            Importamos directamente desde China y mantenemos stock local en Cali para que tu taller no
+            pare por una referencia faltante.
           </p>
         </div>
 
@@ -63,7 +63,7 @@ const FeaturedProducts = () => {
                     <IconComponent className="w-6 h-6 text-black" aria-hidden="true" />
                   </div>
                 </div>
-                
+
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-gray-900 dark:text-gray-50 mb-3 font-poppins">
                     {product.title}
@@ -71,21 +71,21 @@ const FeaturedProducts = () => {
                   <p className="text-gray-600 dark:text-gray-300 mb-4 font-open-sans leading-relaxed">
                     {product.description}
                   </p>
-                  
+
                   <ul className="space-y-2 mb-6">
-                    {product.features.map((feature, index) => (
-                      <li key={index} className="flex items-center text-sm text-gray-700 dark:text-gray-300">
+                    {product.features.map((feature) => (
+                      <li key={feature} className="flex items-center text-sm text-gray-700 dark:text-gray-300">
                         <div className="w-2 h-2 bg-brand-400 rounded-full mr-3 shrink-0" aria-hidden="true"></div>
                         {feature}
                       </li>
                     ))}
                   </ul>
-                  
+
                   <Link
-                    to="/products"
+                    to="/inventory"
                     className="inline-flex items-center gap-2 rounded-md py-1 -my-1 text-accent-600 font-semibold transition-colors duration-300 hover:text-accent-700 hover:underline underline-offset-4 dark:text-accent-400 dark:hover:text-accent-100"
                   >
-                    Ver más detalles
+                    Consultar existencias
                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                   </Link>
                 </div>
@@ -94,13 +94,19 @@ const FeaturedProducts = () => {
           })}
         </div>
 
-        <div className="text-center mt-12">
+        <div className="text-center mt-12 flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             to="/products"
-            className="inline-flex items-center gap-2 bg-accent-600 text-white px-8 py-3.5 rounded-lg font-semibold shadow-md transition-all duration-300 hover:bg-accent-700 hover:shadow-lg"
+            className="inline-flex items-center justify-center gap-2 bg-accent-600 text-white px-8 py-3.5 rounded-lg font-semibold shadow-md transition-all duration-300 hover:bg-accent-700 hover:shadow-lg"
           >
-            Ver Todos los Productos
+            Ver líneas y productos
             <ArrowRight className="w-5 h-5" aria-hidden="true" />
+          </Link>
+          <Link
+            to="/inventory"
+            className="inline-flex items-center justify-center gap-2 border border-gray-300 bg-white px-8 py-3.5 rounded-lg font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-surface-dark dark:text-gray-100 dark:hover:bg-white/10"
+          >
+            Inventario por referencia
           </Link>
         </div>
       </div>

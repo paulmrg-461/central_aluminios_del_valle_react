@@ -16,6 +16,7 @@ export interface BlogPost {
   readonly id: number;
   readonly title: string;
   readonly excerpt: string;
+  readonly content?: readonly string[];
   readonly image: string;
   readonly author: string;
   readonly date: string;
@@ -28,8 +29,7 @@ export interface Project {
   readonly id: number;
   readonly title: string;
   readonly category: ProjectCategory;
-  readonly location: string;
-  readonly year: string;
+  readonly systems: string;
   readonly description: string;
   readonly image: string;
   readonly details: readonly string[];

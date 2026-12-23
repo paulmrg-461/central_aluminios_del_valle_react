@@ -2,16 +2,17 @@ import { useMemo, useState } from 'react';
 import { ArrowRight, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Card, EmptyState, SearchField } from '../../../design-system';
+import { whatsAppLink } from '../../../core/config/site';
 import { PRODUCTS } from '../domain/data';
 import { filterProducts, paginate, type ProductCategory } from '../domain/catalog';
 
 const PAGE_SIZE = 4;
 
 const CATEGORIES: ReadonlyArray<{ id: 'all' | ProductCategory; name: string }> = [
-  { id: 'all', name: 'Todos los Productos' },
-  { id: 'aluminum', name: 'Perfiles de Aluminio' },
-  { id: 'glass', name: 'Soluciones en Vidrio' },
-  { id: 'custom', name: 'Fabricación Personalizada' },
+  { id: 'all', name: 'Todos' },
+  { id: 'aluminum', name: 'Sistemas y perfiles' },
+  { id: 'glass', name: 'Vidrio y accesorios' },
+  { id: 'custom', name: 'Fabricación especial' },
 ];
 
 const CATEGORY_LABEL = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Producto';
@@ -31,9 +32,26 @@ export const ProductsPage = () => {
         <div className="mb-12 text-center">
           <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-50 md:text-5xl">Nuestros Productos</h1>
           <p className="mx-auto max-w-2xl text-xl text-gray-600 dark:text-gray-300">
-            Explora nuestra amplia gama de soluciones en aluminio y vidrio, diseñadas para satisfacer las
-            necesidades más exigentes.
+            Sistemas de perfiles de aluminio, tubulares, canales, accesorios y vidrio para talleres de
+            aluminiería y constructoras. Consulta existencias en el inventario y pide tu cotización por WhatsApp.
           </p>
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              to="/inventory"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-400 px-6 py-3 font-semibold text-black transition-colors hover:bg-brand-500"
+            >
+              Ver inventario
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <a
+              href={whatsAppLink('Hola, quiero recibir la lista de precios y disponibilidad de productos.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-6 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-600 dark:text-gray-100 dark:hover:bg-white/10"
+            >
+              Pedir lista de precios
+            </a>
+          </div>
         </div>
 
         <div className="mb-12">
@@ -44,7 +62,7 @@ export const ProductsPage = () => {
                 setText(next);
                 setPage(1);
               }}
-              placeholder="Buscar productos…"
+              placeholder="Buscar sistema o producto…"
               label="Buscar productos"
               className="w-full md:max-w-md"
             />
@@ -127,7 +145,7 @@ export const ProductsPage = () => {
                     <p className="mb-4 text-gray-600 dark:text-gray-300">{product.description}</p>
 
                     <div className="mb-4">
-                      <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Características:</h3>
+                      <h3 className="mb-2 font-semibold text-gray-900 dark:text-gray-100">Incluye:</h3>
                       <ul className="space-y-1">
                         {product.features.map((feature) => (
                           <li key={feature} className="flex items-center text-sm text-gray-700 dark:text-gray-300">
@@ -138,15 +156,19 @@ export const ProductsPage = () => {
                       </ul>
                     </div>
 
-                    <div className="flex items-center justify-between">
-                      <span className="text-lg font-bold text-accent-500 dark:text-accent-400">{product.price}</span>
-                      <Link
-                        to="/contact"
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <span className="text-sm font-semibold text-accent-600 dark:text-accent-400">{product.price}</span>
+                      <a
+                        href={whatsAppLink(
+                          `Hola, quiero cotizar ${product.name}. ¿Me confirman disponibilidad y precio?`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="flex items-center gap-2 rounded-lg bg-brand-400 px-4 py-2.5 font-semibold text-black shadow-sm transition-colors hover:bg-brand-500"
                       >
                         <span>Cotizar</span>
                         <ArrowRight className="h-4 w-4" aria-hidden />
-                      </Link>
+                      </a>
                     </div>
                   </div>
                 </Card>

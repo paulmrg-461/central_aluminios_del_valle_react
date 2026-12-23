@@ -287,3 +287,27 @@ Cambio de contenido aprobado por el dueño (AC10 flexible bajo petición explíc
 | smoke `:4176` | `/`, `/robots.txt`, `/sitemap.xml` → 200 |
 
 Commits de la ronda: `36a3e9b` seo · `0f6e5ca` contact · `607275b` privacy · `fcfb9c2` a11y-perf (+ docs).
+
+## P15 — SEO on-page, detalle blog/portafolio, e2e Playwright, performance (WebP + hero)
+
+- [x] T15.1 Meta por ruta: `src/core/config/site.ts` (SITE_URL/SITE_NAME) + `src/app/router/pageMeta.ts` (mapa de meta por ruta, `metaFor()`, `isDetailPath()`, default no-indexable para 404); `PageViewTracker` actualiza title/description/og/canonical en cada navegación (404 sin canonical); en `/blog/:id` y `/portfolio/:id` el título lo fija la propia página de detalle (evita pisado por el tracker)
+- [x] T15.2 Rutas de detalle `blog/:postId` y `portfolio/:projectId` con páginas propias (`BlogPostPage`, `ProjectPage`), EmptyState `titleAs="h1"` si el id no existe; `EmptyState` acepta `titleAs` (h1 con estilo ampliado)
+- [x] T15.3 Blog enriquecido: `BlogPost.content?: readonly string[]` con 3 párrafos por cada uno de los 3 posts; tarjetas enlazan a `/blog/:id`; tarjetas de portafolio enlazan a `/portfolio/:id`
+- [x] T15.4 `ChatWidget` con `React.lazy` + `Suspense` (chunk propio); bundle principal ~10 KB menos
+- [x] T15.5 E2E con Playwright: `@playwright/test` (devDep, `channel: 'chrome'` — usa el Chrome del sistema, sin descarga), `playwright.config.ts` (webServer `vite preview --port 4177`), `e2e/smoke.spec.ts` con 13 pruebas (h1+title por ruta, 404, detalle blog/portafolio, empty state, submit demo con toast), script `npm run test:e2e`
+- [x] T15.6 Imágenes a WebP: las 25 fotos Pexels + retrato del equipo convertidas con ImageMagick (`-strip -quality 72`; variantes w960/w1280 de los 3 héroes) → `public/images/*.webp` (1.3 MB total, ~65% menos); referencias `.jpg`→`.webp` en 6 archivos + preload con `imagesrcset`/`imagesizes`; `.gitignore` con negación `!public/images/*.webp`; los `.jpg` originales eliminados
+- [x] T15.7 Hero con `srcSet` (`sizes="100vw"`, 960/1280/1920) y carga diferida de slides: solo se materializa el `<img>` de los slides ya visitados (antes las 3 fotos del carrusel se descargaban a la vez ≈645 KiB); `width/height` corregidos a 1920×1079
+
+### Registro P15 (2026-10-13)
+
+| Gate | Resultado |
+| --- | --- |
+| `npx tsc -b` | 0 errores |
+| `npm run lint` | 0 errores, 0 warnings |
+| `npm test -- --run` | 13 archivos, 78 pruebas en verde |
+| `npm run build` | OK (`dist/images` = webp) |
+| `npm run test:e2e` | **13 pruebas Playwright en verde** (Chrome del sistema, preview `:4177`) |
+| Secretos / `any` | 0 / 0 |
+| **Lighthouse (10 rutas)** | **a11y 100, best-practices 100 y SEO 100 en TODAS**; performance: home 95 (LCP 6.5→2.8 s), portfolio 90, blog 90, contact 93, blog/1 79, portfolio/1 81 |
+
+Pendiente de orden del dueño: commit de esta ronda P15 + cambio de equipo en `/about` (Paul Realpe, aún sin commitear).

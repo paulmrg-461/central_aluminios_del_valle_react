@@ -1,12 +1,15 @@
-// GENERADO por scripts/extract_inventory.py desde docs/INVENTARIO.xlsx — NO editar a mano.
+// GENERADO por scripts/extract_inventory.py desde docs/INVENTARIO 2025.xlsx — NO editar a mano.
 // Regenerar: npm run data:inventory
 // Filas: 242 | encabezados omitidos: 11 | duplicados: 5 |
 // negativos recortados a 0: 28 | filas no numéricas omitidas: 743
 
 import type { InventoryItem } from '../domain/inventory';
 
-/** Fecha (UTC) de última modificación del XLSX fuente: 2026-10-09 */
-export const INVENTORY_SNAPSHOT_DATE = '2026-10-09';
+/** Año/corte de los datos de inventario (tomado del archivo fuente). */
+export const INVENTORY_PERIOD = '2025';
+
+/** Fecha de corte del periodo (para ordenar/deduplicar el snapshot). */
+export const INVENTORY_SNAPSHOT_DATE = '2025-12-31';
 
 export const INVENTORY_SNAPSHOT_ITEMS: readonly InventoryItem[] = [
   { name: 'CABEZAL 5020 NAT', quantity: 6, row: 4 },

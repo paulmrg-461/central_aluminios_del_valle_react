@@ -1,7 +1,8 @@
 # Central de Aluminios del Valle — Sitio Web
 
-Sitio corporativo de Central de Aluminios del Valle (Cali, Valle del Cauca): catálogo de
-productos, portafolio, blog, inventario en línea, formulario de contacto y asistente virtual.
+Sitio corporativo B2B de Central de Aluminios del Valle (Cali, Valle del Cauca): líneas y
+sistemas de perfiles de aluminio, aplicaciones, guías técnicas, inventario por referencia con
+cotizador a WhatsApp, formulario de contacto y asistente virtual.
 
 ## Stack
 
@@ -63,7 +64,23 @@ npm run preview    # sirve dist/
 ## Modo demo
 
 - **Chat**: sin `VITE_CHAT_API_URL` responde localmente (sin claves de proveedores en el bundle).
-- **Inventario**: sin credenciales de Sheets usa datos mock; la UI avanza el origen de los datos.
+- **Inventario**: sin credenciales de Sheets usa un snapshot local real generado desde
+  `docs/INVENTARIO 2025.xlsx` (hoja `INVENTARIO`, columna C = INV ACTUAL) con
+  `npm run data:inventory` (o `python3 scripts/extract_inventory.py`). El snapshot
+  (`src/modules/inventory/infrastructure/inventoryData.ts`) indica el corte (`INVENTORY_PERIOD`)
+  y no se presenta como stock en vivo.
+- **WhatsApp**: canal principal de cotización; el inventario permite armar una lista de
+  referencias y enviarla por WhatsApp (`wa.me/573013318155`).
+
+## Despliegue (Firebase Hosting)
+
+```bash
+npm run build
+npx firebase-tools deploy --only hosting --project centraldealuminiosdelvalle
+```
+
+`firebase.json` incluye el rewrite SPA (`** -> /index.html`). Requiere sesión de Firebase CLI
+y que el dominio `centralaluminiosdelvalle.com` esté conectado al proyecto de Hosting.
 
 ## Seguridad y calidad
 
