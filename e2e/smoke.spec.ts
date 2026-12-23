@@ -12,6 +12,8 @@ const PAGES: ReadonlyArray<{ path: string; heading: string | RegExp; titlePart: 
   { path: '/portfolio', heading: 'Aplicaciones y sistemas', titlePart: 'Aplicaciones de aluminio y vidrio' },
   { path: '/blog', heading: 'Blog y Recursos', titlePart: 'Guías técnicas' },
   { path: '/contact', heading: 'Contáctanos', titlePart: 'Contacto y cotizaciones' },
+  { path: '/perfiles-aluminio-cali', heading: 'Perfiles de aluminio en Cali: sistemas 5020, 744, 8025 y más', titlePart: 'Perfiles de aluminio en Cali' },
+  { path: '/aluminio-el-porvenir-cali', heading: 'Distribuidor de aluminio y vidrio en El Porvenir, Cali', titlePart: 'Distribuidor de aluminio y vidrio en El Porvenir' },
   { path: '/privacy', heading: 'Aviso de Privacidad', titlePart: 'Aviso de Privacidad' },
 ];
 

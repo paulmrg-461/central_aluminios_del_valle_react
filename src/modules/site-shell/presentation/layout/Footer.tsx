@@ -49,6 +49,8 @@ const Footer = () => {
                 { to: '/portfolio', label: 'Aplicaciones' },
                 { to: '/blog', label: 'Blog' },
                 { to: '/contact', label: 'Contacto' },
+                { to: '/perfiles-aluminio-cali', label: 'Perfiles de aluminio en Cali' },
+                { to: '/aluminio-el-porvenir-cali', label: 'Bodega en El Porvenir' },
               ].map((link) => (
                 <li key={link.to}>
                   <Link

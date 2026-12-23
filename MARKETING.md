@@ -45,7 +45,9 @@
 - Eliminación de contenido no verificable: testimonios, equipo, proyectos y certificaciones inventadas; blog reescrito con autor institucional; se quitó el newsletter que no persistía suscripciones.
 - Dirección unificada a **Barrio El Porvenir** (footer, contacto, privacidad, JSON-LD, mapa, `AGENTS.md`).
 - SEO local: title/description B2B, keywords locales, `areaServed` y dirección en JSON-LD, sitemap actualizado.
-- `firebase.json` con rewrite SPA para publicar en Firebase Hosting.
+- Páginas locales `/perfiles-aluminio-cali` y `/aluminio-el-porvenir-cali`, sección de preguntas frecuentes con `FAQPage` JSON-LD y enlaces locales en el footer.
+- Cotización persistida en `localStorage` para no perder la lista al navegar.
+- `firebase.json` con rewrite SPA para publicar en Firebase Hosting; publicado en `https://central-aluminios-valle.web.app`.
 
 ### Pendiente para publicar
 1. **Deploy:** desplegar `dist/` en Firebase Hosting con un usuario con permisos sobre el proyecto `centraldealuminiosdelvalle` y conectar el dominio `centralaluminiosdelvalle.com` (hoy no resuelve).

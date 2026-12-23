@@ -66,6 +66,18 @@ const SUBPAGES: Record<string, PageMeta> = {
       'Cómo tratamos tus datos personales conforme a la Ley 1581 de 2012 (Colombia): finalidades, derechos ARCO y datos de contacto.',
     indexable: true,
   },
+  '/perfiles-aluminio-cali': {
+    title: `Perfiles de aluminio en Cali | ${SITE_NAME}`,
+    description:
+      'Compra perfiles de aluminio en Cali: sistemas 5020, 744, 8025, 7038 y 4215, tubulares, canales, línea ALN y accesorios con stock local y precios por volumen.',
+    indexable: true,
+  },
+  '/aluminio-el-porvenir-cali': {
+    title: `Distribuidor de aluminio y vidrio en El Porvenir, Cali | ${SITE_NAME}`,
+    description:
+      'Bodega de perfiles de aluminio, accesorios y vidrio en el barrio El Porvenir, Cali, cerca a la Galería. Visítanos o cotiza por WhatsApp.',
+    indexable: true,
+  },
 };
 
 export function metaFor(pathname: string): PageMeta {

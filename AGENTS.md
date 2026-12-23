@@ -160,4 +160,5 @@ grep -rE ": any|as any|@ts-ignore" src/
 - **Verificación:** `tsc -b`, `lint`, 82 pruebas Vitest, build y 13 pruebas E2E en verde.
 - **Publicación (misma fecha):** proyecto Firebase `central-aluminios-valle` creado y desplegado en `https://central-aluminios-valle.web.app` (`.firebaserc` actualizado). El proyecto original `centraldealuminiosdelvalle` no era accesible con la cuenta actual. Dominio `centralaluminiosdelvalle.com` sigue sin DNS/conectar; por eso `SITE_URL`, canonicals, OG, JSON-LD, robots y sitemap apuntan temporalmente al hosting de Firebase. Al conectar el dominio, reemplazar la URL en esos archivos y redeployar.
 - **Contacto sin backend:** si no hay `VITE_WEB3FORMS_ACCESS_KEY`, el formulario abre WhatsApp con el mensaje diligenciado (ya no simula envío). Eventos de analítica añadidos para WhatsApp/cotizador.
+- **SEO local y conversión (segunda iteración):** añadidas páginas `/perfiles-aluminio-cali` y `/aluminio-el-porvenir-cali`, sección de preguntas frecuentes con `FAQPage` JSON-LD, cotización persistida en `localStorage`, enlaces locales en footer y limpieza de imágenes sin uso.
 

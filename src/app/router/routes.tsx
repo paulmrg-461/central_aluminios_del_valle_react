@@ -28,6 +28,7 @@ const ContactPage = lazy(() =>
   import('../../modules/contact').then((m) => ({ default: m.ContactPage })),
 );
 const Privacy = lazy(() => import('../../modules/site-shell/presentation/pages/Privacy'));
+const LocalLanding = lazy(() => import('../../modules/site-shell/presentation/pages/LocalLanding'));
 
 const LoadingFallback = () => (
   <div className="flex min-h-[50vh] items-center justify-center">
@@ -107,6 +108,8 @@ export const AppRoutes = () => (
         <Route path="blog" element={<BlogPage />} />
         <Route path="blog/:postId" element={<BlogPostPage />} />
         <Route path="contact" element={<ContactPage />} />
+        <Route path="perfiles-aluminio-cali" element={<LocalLanding variant="perfiles" />} />
+        <Route path="aluminio-el-porvenir-cali" element={<LocalLanding variant="porvenir" />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Route>
