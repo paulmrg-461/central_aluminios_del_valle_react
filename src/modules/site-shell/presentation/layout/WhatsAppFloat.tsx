@@ -10,7 +10,6 @@ const KNOWN_ROUTES = new Set([
   '/about',
   '/portfolio',
   '/blog',
-  '/contact',
 ]);
 
 const MESSAGE = 'Hola, quiero cotizar perfiles de aluminio y vidrio.';

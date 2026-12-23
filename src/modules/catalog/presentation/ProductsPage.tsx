@@ -31,6 +31,11 @@ const CategoryIcon = ({ category }: { category: ProductCategory }) => {
   return <Icon className="h-8 w-8 shrink-0" aria-hidden />;
 };
 
+const productInventoryHref = (name: string, category: ProductCategory): string => {
+  const code = productCode(name, category);
+  return /^\d+$/.test(code) ? `/inventory?q=${encodeURIComponent(code)}` : '/inventory';
+};
+
 export const ProductsPage = () => {
   const [category, setCategory] = useState<'all' | ProductCategory>('all');
   const [text, setText] = useState('');
@@ -168,8 +173,16 @@ export const ProductsPage = () => {
                       </ul>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-accent-600 dark:text-accent-400">{product.price}</span>
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div className="space-y-1">
+                        <span className="block text-sm font-semibold text-accent-600 dark:text-accent-400">{product.price}</span>
+                        <Link
+                          to={productInventoryHref(product.name, product.category)}
+                          className="inline-block text-sm font-semibold text-gray-700 underline-offset-4 hover:text-accent-600 hover:underline dark:text-gray-200 dark:hover:text-accent-400"
+                        >
+                          Ver existencias
+                        </Link>
+                      </div>
                       <a
                         href={whatsAppLink(
                           `Hola, quiero cotizar ${product.name}. ¿Me confirman disponibilidad y precio?`,

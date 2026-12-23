@@ -70,13 +70,19 @@ const FAMILY_FILTERS: ReadonlyArray<InventoryFamily> = [
   'otros',
 ];
 
+const parseStock = (value: string | null): StockFilter =>
+  value === 'low' || value === 'out' ? value : 'all';
+
+const parseFamily = (value: string | null): InventoryFamily =>
+  value ? FAMILY_FILTERS.find((family) => family === value) ?? 'all' : 'all';
+
 export const InventoryPage = () => {
   const { data, loading, error, refresh } = useInventory();
   const { push } = useToast();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
-  const [stock, setStock] = useState<StockFilter>('all');
-  const [family, setFamily] = useState<InventoryFamily>('all');
+  const [stock, setStock] = useState<StockFilter>(() => parseStock(searchParams.get('stock')));
+  const [family, setFamily] = useState<InventoryFamily>(() => parseFamily(searchParams.get('family')));
   const [quote, setQuote] = useState<readonly QuoteLine[]>(loadStoredQuote);
   const [visiblePages, setVisiblePages] = useState(1);
   const sentinel = useRef<HTMLDivElement>(null);
@@ -105,8 +111,27 @@ export const InventoryPage = () => {
     return () => observer.disconnect();
   }, [visible.length, filtered.length]);
 
+  const syncUrl = (next: { query?: string; stock?: StockFilter; family?: InventoryFamily }) => {
+    const nextQuery = next.query ?? query;
+    const nextStock = next.stock ?? stock;
+    const nextFamily = next.family ?? family;
+    const params = new URLSearchParams();
+    if (nextQuery.trim()) params.set('q', nextQuery.trim());
+    if (nextStock !== 'all') params.set('stock', nextStock);
+    if (nextFamily !== 'all') params.set('family', nextFamily);
+    setSearchParams(params, { replace: true });
+  };
+
+  const clearFilters = () => {
+    setQuery('');
+    setStock('all');
+    setFamily('all');
+    setSearchParams({}, { replace: true });
+  };
+
   const onSearch = (text: string) => {
     setQuery(text);
+    syncUrl({ query: text });
     if (text.trim()) logger.info('inventory_search', { query: text.trim() });
   };
 
@@ -211,7 +236,10 @@ export const InventoryPage = () => {
                   key={value}
                   type="button"
                   aria-pressed={stock === value}
-                  onClick={() => setStock(value)}
+                  onClick={() => {
+                    setStock(value);
+                    syncUrl({ stock: value });
+                  }}
                   className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors sm:px-4 sm:py-3 sm:text-sm ${
                     stock === value
                       ? 'bg-brand-400 text-black shadow-sm'
@@ -229,7 +257,10 @@ export const InventoryPage = () => {
                 key={value}
                 type="button"
                 aria-pressed={family === value}
-                onClick={() => setFamily(value)}
+                onClick={() => {
+                  setFamily(value);
+                  syncUrl({ family: value });
+                }}
                 className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:py-2 sm:text-sm ${
                   family === value
                     ? 'bg-accent-600 text-white shadow-sm'
@@ -272,11 +303,7 @@ export const InventoryPage = () => {
                     <Button
                       variant="outline"
                       size="sm"
-                      onClick={() => {
-                        setQuery('');
-                        setStock('all');
-                        setFamily('all');
-                      }}
+                      onClick={clearFilters}
                     >
                       Limpiar filtros
                     </Button>

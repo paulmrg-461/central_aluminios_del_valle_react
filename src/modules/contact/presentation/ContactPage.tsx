@@ -124,7 +124,7 @@ export const ContactPage = () => {
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-          <div>
+          <div className="order-2 lg:order-1">
             <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-50">Información de Contacto</h2>
 
             <div className="space-y-6">
@@ -179,7 +179,7 @@ export const ContactPage = () => {
             </div>
           </div>
 
-          <Card>
+          <Card className="order-1 lg:order-2">
             <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-gray-50">Envíanos un Mensaje</h2>
 
             {isDemoMode && (

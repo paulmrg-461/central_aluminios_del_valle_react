@@ -58,6 +58,14 @@ test('búsqueda desde el hero lleva al inventario filtrado', async ({ page }) =>
   await expect(page.getByLabel('Buscar productos del inventario')).toHaveValue('T244');
 });
 
+test('filtros de inventario se reflejan en la URL', async ({ page }) => {
+  await page.goto('/inventory');
+  await page.getByRole('button', { name: 'Sistema 5020' }).click();
+  await expect(page).toHaveURL(/\/inventory\?family=5020$/);
+  await page.getByRole('button', { name: 'Stock bajo' }).click();
+  await expect(page).toHaveURL(/\/inventory\?stock=low&family=5020$/);
+});
+
 test('formulario de contacto sin backend abre WhatsApp y confirma', async ({ page }) => {
   await page.goto('/contact');
   await page.getByLabel(/Nombre Completo/).fill('Persona de Prueba');
