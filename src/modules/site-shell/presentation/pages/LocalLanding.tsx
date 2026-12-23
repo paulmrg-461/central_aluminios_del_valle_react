@@ -25,7 +25,7 @@ const SYSTEMS = [
 
 const PerfilesPage = () => (
   <>
-    <section className="bg-gray-50 pt-32 pb-16 dark:bg-surface-dark">
+    <section className="bg-gray-50 pt-28 pb-16 lg:pt-36 dark:bg-surface-dark">
       <div className="container-page">
         <div className="mx-auto max-w-4xl text-center">
           <span className="mb-4 inline-block rounded-full bg-brand-400 px-4 py-1.5 text-sm font-semibold text-black">
@@ -156,7 +156,7 @@ const PerfilesPage = () => (
 
 const PorvenirPage = () => (
   <>
-    <section className="bg-gray-50 pt-32 pb-16 dark:bg-surface-dark">
+    <section className="bg-gray-50 pt-28 pb-16 lg:pt-36 dark:bg-surface-dark">
       <div className="container-page">
         <div className="mx-auto max-w-4xl text-center">
           <span className="mb-4 inline-block rounded-full bg-brand-400 px-4 py-1.5 text-sm font-semibold text-black">

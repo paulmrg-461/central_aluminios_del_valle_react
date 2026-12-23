@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play, MessageCircle } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play, MessageCircle, Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { logger } from '../../../../core/telemetry/logger';
 import { whatsAppLink } from '../../../../core/config/site';
 
@@ -10,7 +10,9 @@ const buildSrcSet = (base: string): string =>
   HERO_SRCSET_WIDTHS.map((width) => `${base.replace('-w1920', `-w${width}`)} ${width}w`).join(', ');
 
 const Hero = () => {
+  const navigate = useNavigate();
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [referenceQuery, setReferenceQuery] = useState('');
   // Solo se materializa el <img> de los slides ya visitados (evita descargar las 3 fotos a la vez).
   const [seenSlides, setSeenSlides] = useState<ReadonlySet<number>>(() => new Set([0]));
   // Estado inicial: sin autoplay si el usuario pide movimiento reducido (WCAG 2.2.2 / 2.3.3)
@@ -61,6 +63,13 @@ const Hero = () => {
 
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  };
+
+  const onSearchReferences = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = referenceQuery.trim();
+    logger.info('inventory_search', { query: trimmed, source: 'hero' });
+    navigate(trimmed ? `/inventory?q=${encodeURIComponent(trimmed)}` : '/inventory');
   };
 
   return (
@@ -129,15 +138,41 @@ const Hero = () => {
               <span>Cotizar por WhatsApp</span>
             </a>
           </div>
+
+          <form
+            onSubmit={onSearchReferences}
+            role="search"
+            aria-label="Buscar en el inventario"
+            className="mx-auto mt-7 flex w-full max-w-xl overflow-hidden rounded-xl bg-white/95 p-1.5 shadow-lg backdrop-blur-sm dark:bg-surface-dark/95"
+          >
+            <label htmlFor="hero-reference-search" className="sr-only">
+              Buscar referencia en el inventario
+            </label>
+            <Search className="ml-3 h-5 w-5 shrink-0 self-center text-gray-500 dark:text-gray-400" aria-hidden />
+            <input
+              id="hero-reference-search"
+              type="search"
+              value={referenceQuery}
+              onChange={(event) => setReferenceQuery(event.target.value)}
+              placeholder="Buscar referencia: CABEZAL 5020, T244, U78…"
+              className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-gray-900 placeholder:text-gray-500 focus:outline-none dark:text-gray-100 dark:placeholder:text-gray-400"
+            />
+            <button
+              type="submit"
+              className="shrink-0 rounded-lg bg-brand-400 px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-brand-500"
+            >
+              Buscar
+            </button>
+          </form>
         </div>
       </div>
 
-      {/* Navigation Arrows */}
+      {/* Navigation Arrows (ocultas en móvil para no tapar el texto; los indicadores táctiles siguen disponibles) */}
       <button
         type="button"
         onClick={prevSlide}
         aria-label="Slide anterior"
-        className="absolute left-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-black/75"
+        className="absolute left-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-black/75 sm:flex"
       >
         <ChevronLeft className="w-6 h-6" aria-hidden="true" />
       </button>
@@ -145,7 +180,7 @@ const Hero = () => {
         type="button"
         onClick={nextSlide}
         aria-label="Slide siguiente"
-        className="absolute right-4 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-black/75"
+        className="absolute right-4 top-1/2 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white backdrop-blur-sm transition-colors duration-300 hover:bg-black/75 sm:flex"
       >
         <ChevronRight className="w-6 h-6" aria-hidden="true" />
       </button>

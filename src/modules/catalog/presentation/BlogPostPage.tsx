@@ -23,7 +23,7 @@ export const BlogPostPage = () => {
 
   if (!post) {
     return (
-      <div className="container-page section-pad">
+      <div className="container-page section-pad pt-28 lg:pt-36">
         <EmptyState
           title="Entrada no encontrada"
           titleAs="h1"
@@ -42,7 +42,7 @@ export const BlogPostPage = () => {
   }
 
   return (
-    <div className="section-pad pt-32">
+    <div className="section-pad pt-28 lg:pt-36">
       <div className="container-page">
         <Link
           to="/blog"

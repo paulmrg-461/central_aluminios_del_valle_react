@@ -1,6 +1,6 @@
 const Privacy = () => {
   return (
-    <div className="container-page section-pad">
+    <div className="container-page section-pad pt-28 lg:pt-36">
       <article className="mx-auto max-w-3xl">
         <h1 className="mb-2 text-3xl font-bold font-poppins text-gray-900 dark:text-white md:text-4xl">
           Aviso de Privacidad

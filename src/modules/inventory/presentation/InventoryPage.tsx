@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle, Clock, Database, Package, Plus, RefreshCw, Send, Trash2 } from 'lucide-react';
 import { Badge, Button, Card, DataSection, EmptyState, SearchField, SkeletonList } from '../../../design-system';
 import { useToast } from '../../../notifications';
@@ -72,7 +73,8 @@ const FAMILY_FILTERS: ReadonlyArray<InventoryFamily> = [
 export const InventoryPage = () => {
   const { data, loading, error, refresh } = useInventory();
   const { push } = useToast();
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get('q') ?? '');
   const [stock, setStock] = useState<StockFilter>('all');
   const [family, setFamily] = useState<InventoryFamily>('all');
   const [quote, setQuote] = useState<readonly QuoteLine[]>(loadStoredQuote);
@@ -133,7 +135,7 @@ export const InventoryPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-gray-50 pb-12 pt-32 dark:bg-surface-dark">
+    <div className="min-h-screen bg-gray-50 pb-28 pt-28 dark:bg-surface-dark lg:pt-36">
       <div className="container-page">
         <Card className="mb-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -171,21 +173,21 @@ export const InventoryPage = () => {
           </div>
         )}
 
-        <div className="mb-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-4">
           {[
             { label: 'Total referencias', value: summary.totalItems.toLocaleString('es-CO'), Icon: Package },
             { label: 'Unidades totales', value: summary.totalQuantity.toLocaleString('es-CO'), Icon: Database },
             { label: 'Stock bajo', value: summary.lowStock.toLocaleString('es-CO'), Icon: AlertTriangle },
             { label: 'Sin stock', value: summary.outOfStock.toLocaleString('es-CO'), Icon: AlertTriangle },
           ].map(({ label, value, Icon }) => (
-            <Card key={label}>
-              <div className="flex items-center">
-                <div className="rounded-full bg-brand-100 p-3 text-brand-700 dark:bg-brand-400/15 dark:text-brand-400">
-                  <Icon className="h-6 w-6" aria-hidden />
+            <Card key={label} padded={false} className="p-4 sm:p-6">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="w-fit rounded-full bg-brand-100 p-2.5 text-brand-700 sm:p-3 dark:bg-brand-400/15 dark:text-brand-400">
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
                 </div>
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600 dark:text-gray-300">{label}</p>
-                  <p className="text-2xl font-bold text-gray-900 dark:text-gray-50" aria-live="polite">
+                <div className="min-w-0 sm:ml-4">
+                  <p className="text-xs font-medium text-gray-600 sm:text-sm dark:text-gray-300">{label}</p>
+                  <p className="text-xl font-bold text-gray-900 sm:text-2xl dark:text-gray-50" aria-live="polite">
                     {value}
                   </p>
                 </div>
@@ -210,7 +212,7 @@ export const InventoryPage = () => {
                   type="button"
                   aria-pressed={stock === value}
                   onClick={() => setStock(value)}
-                  className={`rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                  className={`rounded-lg px-3 py-2 text-xs font-medium transition-colors sm:px-4 sm:py-3 sm:text-sm ${
                     stock === value
                       ? 'bg-brand-400 text-black shadow-sm'
                       : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-surface-dark-elevated dark:text-gray-300 dark:hover:bg-gray-700'
@@ -221,14 +223,14 @@ export const InventoryPage = () => {
               ))}
             </div>
           </div>
-          <div role="group" aria-label="Filtrar por sistema o línea" className="mt-4 flex flex-wrap gap-2">
+          <div role="group" aria-label="Filtrar por sistema o línea" className="scrollbar-thin mt-4 flex gap-2 overflow-x-auto pb-1">
             {FAMILY_FILTERS.map((value) => (
               <button
                 key={value}
                 type="button"
                 aria-pressed={family === value}
                 onClick={() => setFamily(value)}
-                className={`rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium transition-colors sm:px-4 sm:py-2 sm:text-sm ${
                   family === value
                     ? 'bg-accent-600 text-white shadow-sm'
                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-surface-dark-elevated dark:text-gray-300 dark:hover:bg-gray-700'
@@ -283,7 +285,38 @@ export const InventoryPage = () => {
               />
             }
           >
-            <div className="overflow-x-auto">
+            <ul className="divide-y divide-gray-100 md:hidden dark:divide-gray-700/60">
+              {visible.map((item: InventoryItem) => {
+                const { tone, Icon } = stockBadge(item.quantity);
+                const inQuote = quoteQuantityByName.get(item.name) ?? 0;
+                return (
+                  <li key={`${item.name}-${item.row}`} className="space-y-3 p-4">
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">{item.name}</p>
+                      <Badge tone={tone} icon={<Icon className="h-3 w-3" aria-hidden />}>
+                        {STOCK_LABEL[classifyStock(item.quantity)]}
+                      </Badge>
+                    </div>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="text-sm text-gray-600 dark:text-gray-300">
+                        Cantidad: <span className="font-semibold text-gray-900 dark:text-gray-100">{item.quantity.toLocaleString('es-CO')}</span>
+                      </p>
+                      <Button
+                        variant={inQuote > 0 ? 'secondary' : 'outline'}
+                        size="sm"
+                        icon={inQuote > 0 ? <CheckCircle className="h-4 w-4" aria-hidden /> : <Plus className="h-4 w-4" aria-hidden />}
+                        onClick={() => addToQuote(item.name)}
+                        aria-label={`Agregar ${item.name} a la cotización`}
+                      >
+                        {inQuote > 0 ? `En cotización (${inQuote})` : 'Agregar'}
+                      </Button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="hidden overflow-x-auto md:block">
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-surface-dark-elevated">
                   <tr>

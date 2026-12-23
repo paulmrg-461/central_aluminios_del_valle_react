@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Filter } from 'lucide-react';
+import { ArrowRight, Filter, Layers, Frame, Box } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Card, EmptyState, SearchField } from '../../../design-system';
 import { whatsAppLink } from '../../../core/config/site';
@@ -18,6 +18,19 @@ const CATEGORIES: ReadonlyArray<{ id: 'all' | ProductCategory; name: string }> =
 
 const CATEGORY_LABEL = (id: string) => CATEGORIES.find((c) => c.id === id)?.name ?? 'Producto';
 
+const productCode = (name: string, category: ProductCategory): string => {
+  const match = name.match(/\d{3,4}/);
+  if (match) return match[0];
+  if (category === 'glass') return 'VIDRIO';
+  if (category === 'custom') return 'ESPECIAL';
+  return 'PERFILES';
+};
+
+const CategoryIcon = ({ category }: { category: ProductCategory }) => {
+  const Icon = category === 'aluminum' ? Layers : category === 'glass' ? Frame : Box;
+  return <Icon className="h-8 w-8 shrink-0" aria-hidden />;
+};
+
 export const ProductsPage = () => {
   const [category, setCategory] = useState<'all' | ProductCategory>('all');
   const [text, setText] = useState('');
@@ -28,7 +41,7 @@ export const ProductsPage = () => {
   const hasFilters = text.trim() !== '' || category !== 'all';
 
   return (
-    <div className="section-pad pt-32">
+    <div className="section-pad pt-28 lg:pt-36">
       <div className="container-page">
         <div className="mb-12 text-center">
           <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-50 md:text-5xl">Nuestros Productos</h1>
@@ -128,15 +141,13 @@ export const ProductsPage = () => {
                   padded={false}
                   className="group overflow-hidden transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1"
                 >
-                  <div className="relative overflow-hidden">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      width="500"
-                      height="333"
-                      loading="lazy"
-                      className="h-48 w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                    />
+                  <div className="relative flex h-36 items-center justify-center overflow-hidden bg-gray-900 dark:bg-gray-950">
+                    <div className="relative flex items-center gap-3 text-brand-400">
+                      <CategoryIcon category={product.category} />
+                      <span className="font-poppins text-4xl font-extrabold tracking-tight text-white">
+                        {productCode(product.name, product.category)}
+                      </span>
+                    </div>
                     <div className="absolute right-4 top-4">
                       <Badge tone="danger">{CATEGORY_LABEL(product.category)}</Badge>
                     </div>

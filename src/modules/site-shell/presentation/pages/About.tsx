@@ -33,7 +33,7 @@ const About = () => {
   ];
 
   return (
-    <div className="section-pad pt-32">
+    <div className="section-pad pt-28 lg:pt-36">
       <div className="container-page">
         {/* Header */}
         <div className="text-center mb-16">

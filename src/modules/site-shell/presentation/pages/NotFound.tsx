@@ -3,7 +3,7 @@ import { EmptyState } from '../../../../design-system';
 
 const NotFound = () => {
   return (
-    <div className="container-page section-pad">
+    <div className="container-page section-pad pt-28 lg:pt-36">
       <EmptyState
         title="Página no encontrada"
         titleAs="h1"

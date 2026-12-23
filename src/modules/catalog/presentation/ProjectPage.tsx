@@ -32,7 +32,7 @@ export const ProjectPage = () => {
 
   if (!application) {
     return (
-      <div className="container-page section-pad">
+      <div className="container-page section-pad pt-28 lg:pt-36">
         <EmptyState
           title="Aplicación no encontrada"
           titleAs="h1"
@@ -51,7 +51,7 @@ export const ProjectPage = () => {
   }
 
   return (
-    <div className="section-pad pt-32">
+    <div className="section-pad pt-28 lg:pt-36">
       <div className="container-page">
         <Link
           to="/portfolio"

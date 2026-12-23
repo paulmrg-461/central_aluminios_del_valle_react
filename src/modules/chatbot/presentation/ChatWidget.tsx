@@ -71,7 +71,7 @@ export const ChatWidget = ({ backend: injectedBackend }: ChatWidgetProps) => {
         aria-expanded={isOpen}
         aria-controls="chat-panel"
         aria-label={isOpen ? 'Cerrar asistente virtual' : 'Abrir asistente virtual'}
-        className={`fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full shadow-card-hover transition-colors ${
+        className={`fixed bottom-6 right-6 z-50 hidden h-14 w-14 items-center justify-center rounded-full shadow-card-hover transition-colors sm:flex ${
           isOpen ? 'bg-accent-500 hover:bg-accent-600' : 'bg-brand-400 hover:bg-brand-500'
         }`}
       >

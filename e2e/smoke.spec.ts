@@ -50,6 +50,14 @@ test('entrada de blog inexistente muestra estado vacío', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Entrada no encontrada' })).toBeVisible();
 });
 
+test('búsqueda desde el hero lleva al inventario filtrado', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('searchbox', { name: 'Buscar referencia en el inventario' }).fill('T244');
+  await page.getByRole('button', { name: 'Buscar' }).click();
+  await expect(page).toHaveURL(/\/inventory\?q=T244$/);
+  await expect(page.getByLabel('Buscar productos del inventario')).toHaveValue('T244');
+});
+
 test('formulario de contacto sin backend abre WhatsApp y confirma', async ({ page }) => {
   await page.goto('/contact');
   await page.getByLabel(/Nombre Completo/).fill('Persona de Prueba');

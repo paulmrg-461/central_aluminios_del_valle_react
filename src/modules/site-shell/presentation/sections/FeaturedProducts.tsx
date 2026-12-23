@@ -23,7 +23,7 @@ const FeaturedProducts = () => {
       id: 3,
       title: 'Accesorios y vidrio',
       description: 'Todo lo necesario para completar tu pedido en un solo lugar: accesorios por sistema y vidrio a medida.',
-      image: '/images/1117452-w500.webp',
+      image: '/images/2040476-w500.webp',
       features: ['Enganches, traslapes y sillares', 'Rodamientos, chapas y empaques', 'Cotización de vidrio según medida'],
       icon: Package
     }

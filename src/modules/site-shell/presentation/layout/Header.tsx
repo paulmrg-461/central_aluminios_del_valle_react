@@ -139,7 +139,7 @@ const Header = () => {
 
           {/* Mobile: theme toggle + menu button */}
           <div className="flex lg:hidden items-center space-x-2">
-            <ThemeToggle />
+            <ThemeToggle compact />
             <button
               type="button"
               className="flex h-11 w-11 items-center justify-center rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 hover:text-accent-600 dark:hover:bg-white/10 dark:hover:text-brand-400 transition-colors"

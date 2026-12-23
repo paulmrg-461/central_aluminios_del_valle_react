@@ -20,7 +20,7 @@ export const PortfolioPage = () => {
   const applications = useMemo(() => filterProjects(PROJECTS, filter), [filter]);
 
   return (
-    <div className="section-pad pt-32">
+    <div className="section-pad pt-28 lg:pt-36">
       <div className="container-page">
         <div className="mb-12 text-center">
           <h1 className="mb-4 text-4xl font-bold text-gray-900 dark:text-gray-50 md:text-5xl">

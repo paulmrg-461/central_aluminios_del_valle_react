@@ -8,9 +8,31 @@ const OPTIONS: ReadonlyArray<{ value: ThemePreference; label: string; Icon: type
   { value: 'system', label: 'Tema del sistema', Icon: Monitor },
 ];
 
+interface ThemeToggleProps {
+  readonly className?: string;
+  /** En móvil: un solo botón que alterna claro/oscuro (ahorra espacio en el header). */
+  readonly compact?: boolean;
+}
+
 /** Toggle de tema accesible: un botón por opción, `aria-pressed` + label visible para SR. */
-export const ThemeToggle = ({ className = '' }: { className?: string }) => {
-  const { preference, setPreference } = useTheme();
+export const ThemeToggle = ({ className = '', compact = false }: ThemeToggleProps) => {
+  const { preference, setPreference, resolved, toggle } = useTheme();
+
+  if (compact) {
+    const nextLabel = resolved === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+    const Icon = resolved === 'dark' ? Sun : Moon;
+    return (
+      <button
+        type="button"
+        aria-label={nextLabel}
+        title={nextLabel}
+        onClick={toggle}
+        className={`flex h-11 w-11 items-center justify-center rounded-lg border border-gray-200 text-gray-700 transition-colors hover:bg-gray-100 hover:text-accent-600 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-white/10 dark:hover:text-brand-400 ${className}`}
+      >
+        <Icon className="h-5 w-5" aria-hidden />
+      </button>
+    );
+  }
 
   return (
     <div
