@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://centralaluminiosdelvalle.com/sitemap.xml
+Sitemap: https://central-aluminios-valle.web.app/sitemap.xml

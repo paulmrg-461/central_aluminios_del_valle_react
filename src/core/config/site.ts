@@ -1,6 +1,6 @@
 /** Constantes de identidad y contacto — compartidas por app y módulos. */
 
-export const SITE_URL = 'https://centralaluminiosdelvalle.com';
+export const SITE_URL = 'https://central-aluminios-valle.web.app';
 export const SITE_NAME = 'Central de Aluminios del Valle';
 
 /** Datos reales del negocio (mantener sincronizados con footer, contacto y JSON-LD). */

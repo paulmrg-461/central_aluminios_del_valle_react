@@ -82,7 +82,7 @@ npx firebase-tools deploy --only hosting
 Proyecto Firebase por defecto: `central-aluminios-valle` (`.firebaserc`), con rewrite SPA
 (`** -> /index.html`) en `firebase.json`. URL temporal de Hosting:
 `https://central-aluminios-valle.web.app`. Para usar el dominio propio
-`centralaluminiosdelvalle.com`, conéctalo en Hosting → Dominios personalizados y actualiza
+`centralaluminiosdelvalle.com` cuando esté disponible, conéctalo en Hosting → Dominios personalizados y actualiza
 `SITE_URL`, canonicals, sitemap y JSON-LD.
 
 ## Seguridad y calidad
