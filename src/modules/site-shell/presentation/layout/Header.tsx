@@ -4,6 +4,7 @@ import { Menu, X, Phone, Mail, MessageCircle } from 'lucide-react';
 import logoDark from '../../../../assets/logo_dark.png';
 import logoLight from '../../../../assets/logo.png';
 import { ThemeToggle, useTheme } from '../../../../design-system';
+import { logger } from '../../../../core/telemetry/logger';
 import {
   EMAIL,
   HOURS,
@@ -128,6 +129,7 @@ const Header = () => {
               href={quoteHref}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => logger.info('whatsapp_click', { source: 'header' })}
               className="inline-flex items-center gap-2 bg-accent-600 px-6 py-3 text-sm font-semibold text-white rounded-lg shadow-sm transition-colors duration-300 hover:bg-accent-700"
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
@@ -181,7 +183,10 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="mt-4 mx-4 flex items-center justify-center gap-2 rounded-lg bg-accent-600 px-6 py-3 font-semibold text-white transition-colors duration-300 hover:bg-accent-700"
-              onClick={() => setIsMenuOpen(false)}
+              onClick={() => {
+                logger.info('whatsapp_click', { source: 'header_mobile' });
+                setIsMenuOpen(false);
+              }}
             >
               <MessageCircle className="h-4 w-4" aria-hidden="true" />
               Cotizar por WhatsApp

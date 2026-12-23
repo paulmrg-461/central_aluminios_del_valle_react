@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Building2, HardHat, Store, Ruler, ArrowRight } from 'lucide-react';
+import { logger } from '../../../../core/telemetry/logger';
 import { whatsAppLink } from '../../../../core/config/site';
 
 const Sectors = () => {
@@ -62,6 +63,7 @@ const Sectors = () => {
             href={whatsAppLink('Hola, quiero conocer precios y condiciones para compra mayorista.')}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => logger.info('whatsapp_click', { source: 'sectors' })}
             className="inline-flex items-center gap-2 rounded-lg bg-accent-600 px-8 py-3.5 font-semibold text-white shadow-md transition-colors hover:bg-accent-700"
           >
             <span>Hablar de precios mayoristas</span>

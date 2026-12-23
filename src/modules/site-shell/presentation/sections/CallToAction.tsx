@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Phone, MessageCircle } from 'lucide-react';
+import { logger } from '../../../../core/telemetry/logger';
 import { whatsAppLink, PHONE_DISPLAY, PHONE_HREF } from '../../../../core/config/site';
 
 const CallToAction = () => {
@@ -20,6 +21,7 @@ const CallToAction = () => {
               href={whatsAppLink('Hola, quiero cotizar perfiles de aluminio y vidrio.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => logger.info('whatsapp_click', { source: 'cta' })}
               className="bg-brand-400 text-black px-8 py-4 rounded-lg font-bold shadow-lg transition-all duration-300 hover:bg-brand-500 hover:shadow-xl flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />
@@ -27,6 +29,7 @@ const CallToAction = () => {
             </a>
             <a
               href={PHONE_HREF}
+              onClick={() => logger.info('call_click', { source: 'cta' })}
               className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-300 hover:bg-white hover:text-accent-700 flex items-center justify-center gap-2"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />

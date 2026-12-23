@@ -7,7 +7,7 @@ import type { TelemetrySink, LogEvent } from './logger';
  * la app queda con el sink de consola. Nunca lanza hacia el caller.
  */
 
-const EVENT_MAP: Record<string, string> = {
+export const EVENT_MAP: Record<string, string> = {
   chat_message_sent: 'chat_message_sent',
   inventory_search: 'inventory_search',
   contact_submitted: 'contact_submitted',

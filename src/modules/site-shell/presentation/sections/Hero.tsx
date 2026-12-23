@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ChevronLeft, ChevronRight, ArrowRight, Pause, Play, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { logger } from '../../../../core/telemetry/logger';
 import { whatsAppLink } from '../../../../core/config/site';
 
 const HERO_SRCSET_WIDTHS = [960, 1280, 1920] as const;
@@ -121,6 +122,7 @@ const Hero = () => {
               href={whatsAppLink('Hola, quiero cotizar perfiles de aluminio y vidrio. ¿Me ayudan?')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => logger.info('whatsapp_click', { source: 'hero' })}
               className="border-2 border-white text-white px-8 py-3.5 rounded-lg font-semibold transition-colors duration-300 hover:bg-white hover:text-gray-900 flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-5 h-5" aria-hidden="true" />

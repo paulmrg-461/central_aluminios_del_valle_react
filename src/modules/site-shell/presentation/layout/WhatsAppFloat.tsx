@@ -1,4 +1,5 @@
 import { useLocation } from 'react-router-dom';
+import { logger } from '../../../../core/telemetry/logger';
 import { whatsAppLink } from '../../../../core/config/site';
 
 /** Rutas conocidas del sitio — en 404 (ruta `*`) no se muestra el flotante. */
@@ -31,6 +32,7 @@ const WhatsAppFloat = () => {
       href={HREF}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={() => logger.info('whatsapp_click', { source: 'float' })}
       aria-label="Cotiza por WhatsApp (se abre en una nueva pestaña)"
       className="group fixed bottom-24 right-6 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-300 hover:scale-110 active:scale-95"
     >

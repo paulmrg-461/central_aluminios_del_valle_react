@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Layers, ExternalLink } from 'lucide-react';
 import { Badge, Button, EmptyState } from '../../../design-system';
 import { SITE_NAME, whatsAppLink } from '../../../core/config/site';
+import { setDetailPageMeta } from '../../../core/seo/meta';
 import { PROJECTS } from '../domain/data';
 
 const CATEGORY_LABEL: Record<string, string> = {
@@ -16,9 +17,17 @@ export const ProjectPage = () => {
   const application = PROJECTS.find((item) => item.id === Number(projectId));
 
   useEffect(() => {
-    document.title = application
-      ? `${application.title} | ${SITE_NAME}`
-      : `Aplicación no encontrada | ${SITE_NAME}`;
+    if (application) {
+      setDetailPageMeta(
+        `${application.title} | ${SITE_NAME}`,
+        `${application.description} Sistemas: ${application.systems}. Cotiza por WhatsApp en Cali.`,
+      );
+    } else {
+      setDetailPageMeta(
+        `Aplicación no encontrada | ${SITE_NAME}`,
+        'La aplicación que buscas no existe o fue movida.',
+      );
+    }
   }, [application]);
 
   if (!application) {

@@ -3,6 +3,7 @@ import { ArrowRight, Filter } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Button, Card, EmptyState, SearchField } from '../../../design-system';
 import { whatsAppLink } from '../../../core/config/site';
+import { logger } from '../../../core/telemetry/logger';
 import { PRODUCTS } from '../domain/data';
 import { filterProducts, paginate, type ProductCategory } from '../domain/catalog';
 
@@ -164,6 +165,7 @@ export const ProductsPage = () => {
                         )}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => logger.info('whatsapp_click', { source: 'product', product: product.name })}
                         className="flex items-center gap-2 rounded-lg bg-brand-400 px-4 py-2.5 font-semibold text-black shadow-sm transition-colors hover:bg-brand-500"
                       >
                         <span>Cotizar</span>

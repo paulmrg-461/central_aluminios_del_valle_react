@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail, Clock, MessageCircle, Navigation } from 'lucide-react';
 import logo from '../../../../assets/logo.png';
+import { logger } from '../../../../core/telemetry/logger';
 import {
   ADDRESS_LANDMARK,
   ADDRESS_LINES,
@@ -78,6 +79,7 @@ const Footer = () => {
               href={whatsAppLink('Hola, quiero recibir la lista de precios y disponibilidad de productos.')}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => logger.info('whatsapp_click', { source: 'footer' })}
               className="mt-5 inline-flex items-center gap-2 rounded-lg bg-brand-400 px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-brand-500"
             >
               <MessageCircle className="h-4 w-4" aria-hidden />
@@ -99,7 +101,11 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-brand-400 shrink-0" />
-                <a href={PHONE_HREF} className="text-gray-300 text-sm hover:text-brand-400">
+                <a
+                  href={PHONE_HREF}
+                  onClick={() => logger.info('call_click', { source: 'footer' })}
+                  className="text-gray-300 text-sm hover:text-brand-400"
+                >
                   {PHONE_DISPLAY}
                 </a>
               </div>

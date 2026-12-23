@@ -24,6 +24,10 @@ export interface AppConfig {
     readonly enabled: boolean;
     readonly config: Readonly<Record<string, string>>;
   };
+  readonly analytics: {
+    /** ID de medición GA4 (G-XXXX) para gtag.js opcional. */
+    readonly ga4MeasurementId: string | null;
+  };
 }
 
 const str = (value: string | undefined): string | null => {
@@ -53,6 +57,9 @@ export function createConfig(env: ImportMetaEnv = import.meta.env): AppConfig {
     firebase: {
       enabled: Boolean(firebaseConfig.apiKey && firebaseConfig.appId && firebaseConfig.measurementId),
       config: firebaseConfig,
+    },
+    analytics: {
+      ga4MeasurementId: str(env.VITE_GA4_MEASUREMENT_ID),
     },
   });
 }

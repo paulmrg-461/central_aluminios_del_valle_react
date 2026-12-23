@@ -4,13 +4,21 @@ import { ArrowLeft, Calendar, User, Clock } from 'lucide-react';
 import { Button, EmptyState } from '../../../design-system';
 import { POSTS } from '../domain/data';
 import { SITE_NAME, whatsAppLink } from '../../../core/config/site';
+import { setDetailPageMeta } from '../../../core/seo/meta';
 
 export const BlogPostPage = () => {
   const { postId } = useParams();
   const post = POSTS.find((item) => item.id === Number(postId));
 
   useEffect(() => {
-    document.title = post ? `${post.title} | ${SITE_NAME}` : `Entrada no encontrada | ${SITE_NAME}`;
+    if (post) {
+      setDetailPageMeta(`${post.title} | ${SITE_NAME}`, post.excerpt);
+    } else {
+      setDetailPageMeta(
+        `Entrada no encontrada | ${SITE_NAME}`,
+        'El artículo que buscas no existe o fue movido.',
+      );
+    }
   }, [post]);
 
   if (!post) {

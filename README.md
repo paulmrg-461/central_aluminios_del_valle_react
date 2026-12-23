@@ -49,6 +49,7 @@ Copia `.env.example` a `.env` y ajusta. Todas son opcionales:
 | `VITE_GOOGLE_SHEETS_API_KEY` | Key pública de Sheets **restringida por referrer y de sólo lectura**; sin ella, inventario `mock` |
 | `VITE_GOOGLE_SHEETS_ID` | ID de la hoja de cálculo |
 | `VITE_FIREBASE_*` | Si faltan (`API_KEY`, `APP_ID`, `MEASUREMENT_ID`), la telemetría queda en consola |
+| `VITE_GA4_MEASUREMENT_ID` | ID `G-XXXX` de Google Analytics 4 (gtag.js opcional, alternativa ligera a Firebase) |
 
 ## Scripts
 

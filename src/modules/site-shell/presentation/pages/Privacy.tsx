@@ -22,10 +22,10 @@ const Privacy = () => {
               1. Datos que recolectamos
             </h2>
             <p>
-              A través del formulario de contacto recolectamos únicamente los datos que usted
-              digita voluntariamente: nombre, correo electrónico, número de teléfono y el
-              contenido de su mensaje. No solicitamos datos sensibles (salud, biometría,
-              origen racial o ideología).
+              A través del formulario de contacto, el canal de WhatsApp y las llamadas recolectamos
+              únicamente los datos que usted nos comparte voluntariamente: nombre, empresa (si aplica),
+              correo electrónico, número de teléfono, ciudad y el detalle de su solicitud. No solicitamos
+              datos sensibles (salud, biometría, origen racial o ideología).
             </p>
           </section>
 

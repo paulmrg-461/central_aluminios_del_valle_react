@@ -150,6 +150,7 @@ export const ContactPage = () => {
                 href={whatsAppLink('Hola, quiero cotizar perfiles de aluminio y vidrio.')}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => logger.info('whatsapp_click', { source: 'contact_info' })}
                 className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
               >
                 <MessageCircle className="h-5 w-5" aria-hidden />
@@ -157,6 +158,7 @@ export const ContactPage = () => {
               </a>
               <a
                 href={PHONE_HREF}
+                onClick={() => logger.info('call_click', { source: 'contact_info' })}
                 className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-5 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-100 dark:border-gray-600 dark:bg-surface-dark dark:text-gray-100 dark:hover:bg-white/10"
               >
                 <Phone className="h-5 w-5" aria-hidden />
