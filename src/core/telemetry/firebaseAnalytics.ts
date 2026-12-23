@@ -11,6 +11,11 @@ const EVENT_MAP: Record<string, string> = {
   chat_message_sent: 'chat_message_sent',
   inventory_search: 'inventory_search',
   contact_submitted: 'contact_submitted',
+  contact_whatsapp_submit: 'generate_lead',
+  quote_add_item: 'add_to_cart',
+  quote_whatsapp_click: 'begin_checkout',
+  whatsapp_click: 'contact',
+  call_click: 'contact',
   theme_toggled: 'theme_toggled',
   unhandled_error: 'app_error',
 };

@@ -48,12 +48,12 @@ test('entrada de blog inexistente muestra estado vacío', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Entrada no encontrada' })).toBeVisible();
 });
 
-test('formulario de contacto en modo demo confirma el envío', async ({ page }) => {
+test('formulario de contacto sin backend abre WhatsApp y confirma', async ({ page }) => {
   await page.goto('/contact');
   await page.getByLabel(/Nombre Completo/).fill('Persona de Prueba');
   await page.getByLabel('Email').fill('prueba@example.com');
   await page.getByLabel('Asunto').selectOption('cotizacion');
   await page.getByLabel('Mensaje').fill('Mensaje de prueba automatizado.');
-  await page.getByRole('button', { name: /Enviar Mensaje/ }).click();
-  await expect(page.getByText('¡Gracias por tu mensaje!')).toBeVisible();
+  await page.getByRole('button', { name: /Enviar por WhatsApp/ }).click();
+  await expect(page.getByText('Abriendo WhatsApp con tu mensaje')).toBeVisible();
 });

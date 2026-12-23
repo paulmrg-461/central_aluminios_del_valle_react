@@ -15,6 +15,7 @@ import {
   whatsAppLink,
 } from '../../../core/config';
 import { userMessageFor } from '../../../core/result/errors';
+import { logger } from '../../../core/telemetry/logger';
 import {
   CONTACT_SUBJECTS,
   EMPTY_CONTACT_FORM,
@@ -75,6 +76,19 @@ export const ContactPage = () => {
     setErrors(validation);
     if (Object.keys(validation).length > 0) {
       push({ variant: 'warning', title: 'Revisa el formulario', description: 'Hay campos con información incompleta.' });
+      return;
+    }
+
+    if (isDemoMode) {
+      const href = whatsAppLink(buildContactWhatsAppMessage(form));
+      logger.info('contact_whatsapp_submit', { subject: form.subject });
+      window.open(href, '_blank', 'noopener,noreferrer');
+      push({
+        variant: 'success',
+        title: 'Abriendo WhatsApp con tu mensaje',
+        description: 'Si no se abre automáticamente, usa el botón verde de WhatsApp en esta página.',
+      });
+      setForm(EMPTY_CONTACT_FORM);
       return;
     }
 
@@ -171,9 +185,8 @@ export const ContactPage = () => {
                 role="status"
                 className="mb-6 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
               >
-                El envío por correo está en modo demostración y los mensajes no llegan a una bandeja.
-                Para atención inmediata, usa el botón de WhatsApp. También puedes enviar este formulario
-                por WhatsApp con el botón de abajo.
+                El envío por correo no está configurado todavía. Al diligenciar el formulario y pulsar
+                el botón, se abrirá WhatsApp con tu mensaje listo para enviar a nuestro equipo.
               </div>
             )}
 
@@ -187,17 +200,20 @@ export const ContactPage = () => {
               <Textarea label="Mensaje" required rows={6} placeholder="Cuéntanos qué referencias o cantidades necesitas…" {...field('message')} />
 
               <Button type="submit" variant="secondary" loading={state === 'submitting'} className="w-full" icon={<Send className="h-5 w-5" aria-hidden />}>
-                {state === 'submitting' ? 'Enviando…' : 'Enviar Mensaje'}
+                {state === 'submitting' ? 'Enviando…' : isDemoMode ? 'Enviar por WhatsApp' : 'Enviar Mensaje'}
               </Button>
-              <a
-                href={whatsAppLink(buildContactWhatsAppMessage(form))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
-              >
-                <MessageCircle className="h-5 w-5" aria-hidden />
-                Enviar por WhatsApp
-              </a>
+              {!isDemoMode && (
+                <a
+                  href={whatsAppLink(buildContactWhatsAppMessage(form))}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => logger.info('whatsapp_click', { source: 'contact_form' })}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
+                >
+                  <MessageCircle className="h-5 w-5" aria-hidden />
+                  Enviar por WhatsApp
+                </a>
+              )}
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 Al enviar autorizas el tratamiento de tus datos según el{' '}
                 <Link

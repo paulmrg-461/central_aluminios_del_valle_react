@@ -363,6 +363,7 @@ export const InventoryPage = () => {
             href={whatsAppLink(buildQuoteMessage(quote))}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => logger.info('quote_whatsapp_click', { references: quote.length })}
             className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1ebe57]"
           >
             <Send className="h-4 w-4" aria-hidden />

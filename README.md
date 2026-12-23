@@ -76,11 +76,14 @@ npm run preview    # sirve dist/
 
 ```bash
 npm run build
-npx firebase-tools deploy --only hosting --project centraldealuminiosdelvalle
+npx firebase-tools deploy --only hosting
 ```
 
-`firebase.json` incluye el rewrite SPA (`** -> /index.html`). Requiere sesión de Firebase CLI
-y que el dominio `centralaluminiosdelvalle.com` esté conectado al proyecto de Hosting.
+Proyecto Firebase por defecto: `central-aluminios-valle` (`.firebaserc`), con rewrite SPA
+(`** -> /index.html`) en `firebase.json`. URL temporal de Hosting:
+`https://central-aluminios-valle.web.app`. Para usar el dominio propio
+`centralaluminiosdelvalle.com`, conéctalo en Hosting → Dominios personalizados y actualiza
+`SITE_URL`, canonicals, sitemap y JSON-LD.
 
 ## Seguridad y calidad
 

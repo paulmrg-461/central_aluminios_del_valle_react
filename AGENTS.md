@@ -158,4 +158,6 @@ grep -rE ": any|as any|@ts-ignore" src/
 - **Dependencias:** `npm audit` en 0 vulnerabilidades (jsdom actualizado a 29).
 - **Plan de mercadeo:** `MARKETING.md` (diagnóstico 2025, campañas, plantillas WhatsApp, KPIs).
 - **Verificación:** `tsc -b`, `lint`, 82 pruebas Vitest, build y 13 pruebas E2E en verde.
+- **Publicación (misma fecha):** proyecto Firebase `central-aluminios-valle` creado y desplegado en `https://central-aluminios-valle.web.app` (`.firebaserc` actualizado). El proyecto original `centraldealuminiosdelvalle` no era accesible con la cuenta actual. Dominio `centralaluminiosdelvalle.com` sigue sin DNS/conectar.
+- **Contacto sin backend:** si no hay `VITE_WEB3FORMS_ACCESS_KEY`, el formulario abre WhatsApp con el mensaje diligenciado (ya no simula envío). Eventos de analítica añadidos para WhatsApp/cotizador.
 
