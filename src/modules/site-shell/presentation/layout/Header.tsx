@@ -12,6 +12,11 @@ import {
   PHONE_HREF,
   whatsAppLink,
 } from '../../../../core/config/site';
+import {
+  QUOTE_UPDATED_EVENT,
+  countQuoteUnits,
+  readStoredQuoteLines,
+} from '../../../../core/storage/quoteStorage';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Inicio' },
@@ -28,6 +33,7 @@ const WHATSAPP_HEADER_MESSAGE = 'Hola, quiero cotizar perfiles de aluminio y vid
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [quoteUnits, setQuoteUnits] = useState(() => countQuoteUnits(readStoredQuoteLines()));
   const location = useLocation();
   const { resolved } = useTheme();
   const quoteHref = whatsAppLink(WHATSAPP_HEADER_MESSAGE);
@@ -45,6 +51,16 @@ const Header = () => {
   useEffect(() => {
     setIsMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const syncQuote = () => setQuoteUnits(countQuoteUnits(readStoredQuoteLines()));
+    window.addEventListener(QUOTE_UPDATED_EVENT, syncQuote);
+    window.addEventListener('storage', syncQuote);
+    return () => {
+      window.removeEventListener(QUOTE_UPDATED_EVENT, syncQuote);
+      window.removeEventListener('storage', syncQuote);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -121,6 +137,14 @@ const Header = () => {
                   }`}
                 >
                   {item.label}
+                  {item.path === '/inventory' && quoteUnits > 0 && (
+                    <span
+                      className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-accent-600 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                      aria-label={`${quoteUnits} unidades en tu cotización`}
+                    >
+                      {quoteUnits}
+                    </span>
+                  )}
                 </Link>
               );
             })}
@@ -175,6 +199,14 @@ const Header = () => {
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.label}
+                  {item.path === '/inventory' && quoteUnits > 0 && (
+                    <span
+                      className="ml-2 inline-flex min-w-5 items-center justify-center rounded-full bg-accent-600 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white"
+                      aria-label={`${quoteUnits} unidades en tu cotización`}
+                    >
+                      {quoteUnits}
+                    </span>
+                  )}
                 </Link>
               );
             })}

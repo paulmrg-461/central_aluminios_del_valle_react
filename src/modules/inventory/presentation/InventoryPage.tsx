@@ -5,7 +5,7 @@ import { Badge, Button, Card, DataSection, EmptyState, SearchField, SkeletonList
 import { useToast } from '../../../notifications';
 import { logger } from '../../../core/telemetry/logger';
 import { whatsAppLink } from '../../../core/config/site';
-import { appStorage } from '../../../core/storage/safeStorage';
+import { readStoredQuoteLines, saveQuoteLines } from '../../../core/storage/quoteStorage';
 import {
   addQuoteLine,
   buildQuoteMessage,
@@ -23,19 +23,8 @@ import {
 import { useInventory } from '../application/useInventory';
 
 const PAGE_SIZE = 15;
-const QUOTE_STORAGE_KEY = 'quote-lines';
 
-const loadStoredQuote = (): readonly QuoteLine[] => {
-  const stored = appStorage.get<readonly QuoteLine[]>(QUOTE_STORAGE_KEY);
-  if (!Array.isArray(stored)) return [];
-  return stored.filter(
-    (line) =>
-      typeof line?.name === 'string' &&
-      line.name.trim() !== '' &&
-      typeof line.quantity === 'number' &&
-      line.quantity > 0,
-  );
-};
+const loadStoredQuote = (): readonly QuoteLine[] => readStoredQuoteLines() as readonly QuoteLine[];
 
 const STOCK_LABEL: Record<ReturnType<typeof classifyStock>, string> = {
   out: 'Sin stock',
@@ -88,7 +77,7 @@ export const InventoryPage = () => {
   const sentinel = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    appStorage.set(QUOTE_STORAGE_KEY, quote);
+    saveQuoteLines(quote);
   }, [quote]);
 
   const filtered = useMemo(

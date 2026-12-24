@@ -66,6 +66,12 @@ test('filtros de inventario se reflejan en la URL', async ({ page }) => {
   await expect(page).toHaveURL(/\/inventory\?stock=low&family=5020$/);
 });
 
+test('agregar al inventario muestra contador en el header', async ({ page }) => {
+  await page.goto('/inventory?family=5020');
+  await page.locator('table').getByRole('button', { name: /Agregar CABEZAL 5020 NAT a la cotización/ }).click();
+  await expect(page.getByRole('link', { name: /Inventario \d/ }).first()).toContainText('1');
+});
+
 test('formulario de contacto sin backend abre WhatsApp y confirma', async ({ page }) => {
   await page.goto('/contact');
   await page.getByLabel(/Nombre Completo/).fill('Persona de Prueba');

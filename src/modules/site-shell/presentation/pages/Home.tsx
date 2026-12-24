@@ -1,4 +1,5 @@
 import Hero from '../sections/Hero';
+import SystemShortcuts from '../sections/SystemShortcuts';
 import FeaturedProducts from '../sections/FeaturedProducts';
 import WhyChooseUs from '../sections/WhyChooseUs';
 import Sectors from '../sections/Sectors';
@@ -10,6 +11,7 @@ const Home = () => {
   return (
     <div>
       <Hero />
+      <SystemShortcuts />
       <Reveal>
         <FeaturedProducts />
       </Reveal>
