@@ -77,8 +77,10 @@ npm run preview    # sirve dist/
 
 ```bash
 npm run build
-npx firebase-tools deploy --only hosting
+FIREBASE_HOSTING_UPLOAD_CONCURRENCY=4 npx firebase-tools deploy --only hosting
 ```
+
+Si la subida falla por timeout de conexión, baja la concurrencia (p. ej. `2`).
 
 Proyecto Firebase por defecto: `central-aluminios-valle` (`.firebaserc`), con rewrite SPA
 (`** -> /index.html`) en `firebase.json`. URL temporal de Hosting:
